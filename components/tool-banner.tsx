@@ -1,168 +1,150 @@
 "use client"
 
-import { motion } from "framer-motion"
 import Link from "next/link"
-import { ArrowRight, Compass, Download, Layers, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react"
+import { useRef } from "react"
+import { ArrowRight, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { ContourBackground } from "@/components/contour-background"
+import { SplitHeading } from "@/components/motion/split-heading"
+import { SectionLabel } from "@/components/motion/section-label"
+import { Magnetic } from "@/components/motion/magnetic"
+import { Reveal } from "@/components/motion/reveal"
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"
+
+const features = [
+  "Compensación Bowditch en tiempo real",
+  "Exporta a AutoCAD (.DXF) y Excel (.CSV)",
+  "MAGNA-SIRGAS Origen Único CTM12",
+  "Visualizador 2D interactivo con cotas",
+]
+
+const vertices = [
+  { x: 30, y: 80, label: "P5", lx: 12, ly: 84 },
+  { x: 70, y: 25, label: "P1", lx: 64, ly: 17 },
+  { x: 150, y: 35, label: "P2", lx: 156, ly: 30 },
+  { x: 175, y: 90, label: "P3", lx: 180, ly: 96 },
+  { x: 95, y: 105, label: "P4", lx: 90, ly: 117 },
+]
 
 export function ToolBanner() {
+  const ref = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return
+      const tl = gsap.timeline({ scrollTrigger: { trigger: "[data-instrument]", start: "top 75%", once: true } })
+      tl.from("[data-instrument]", { y: 40, opacity: 0, duration: 1, ease: "expo.out" })
+        .fromTo("[data-poly]", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.6, ease: "power2.inOut" }, "-=0.5")
+        .from("[data-poly-fill]", { opacity: 0, duration: 0.8 }, "-=0.4")
+        .from("[data-vertex]", { scale: 0, transformOrigin: "center", stagger: 0.1, duration: 0.5, ease: "back.out(3)" }, "-=1.4")
+        .from("[data-readout]", { y: 12, opacity: 0, stagger: 0.08, duration: 0.6, ease: "expo.out" }, "-=0.6")
+    },
+    { scope: ref },
+  )
+
   return (
-    <section className="relative overflow-hidden border-y border-secondary/20 bg-gradient-to-br from-[#0F1D2B] via-[#132333] to-[#0A1622] py-12 lg:py-16 text-white">
-      {/* Luces y patrón de fondo */}
-      <div className="pointer-events-none absolute -left-20 -top-20 h-96 w-96 rounded-full bg-secondary/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -right-20 h-96 w-96 rounded-full bg-primary/20 blur-3xl" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px]" />
+    <section ref={ref} id="herramienta" className="section-dark grid-bg relative overflow-hidden py-24 lg:py-32">
+      <ContourBackground variant="section" tone="light" />
 
       <div className="container relative z-10 mx-auto px-4 lg:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          {/* Lado Izquierdo: Textos y Llamado a la Acción */}
-          <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1.5 backdrop-blur-md">
-              <Sparkles className="h-4 w-4 text-secondary animate-pulse" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-secondary">
-                Nueva Herramienta de Ingeniería Topográfica
-              </span>
-            </div>
-
-            <div className="space-y-3">
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
-                Compensador de Poligonales Pro{" "}
-                <span className="block bg-gradient-to-r from-secondary via-emerald-400 to-primary bg-clip-text text-transparent">
-                  & Exportador AutoCAD DXF
-                </span>
-              </h2>
-              <p className="text-sm leading-relaxed text-white/75 sm:text-base max-w-2xl">
-                Diseñado para topógrafos e ingenieros civiles en Colombia y el mundo.
-                Compensa carteras de campo con el método de la brújula (Bowditch), genera cuadros de construcción,
-                calcula superficies en hectáreas y fanegadas, y descarga planos vectoriales listos para Civil 3D y AutoCAD sin costo.
+        <div className="grid items-center gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <SectionLabel index="00">Herramienta gratuita</SectionLabel>
+            <SplitHeading className="type-headline mt-6">
+              Compensador de poligonales <span className="text-secondary">& exportador DXF</span>
+            </SplitHeading>
+            <Reveal delay={0.15}>
+              <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
+                Para topógrafos e ingenieros civiles. Compensa carteras de campo con el método de la brújula
+                (Bowditch), genera cuadros de construcción, calcula superficies en hectáreas y fanegadas y
+                descarga planos listos para Civil 3D y AutoCAD.
               </p>
-            </div>
-
-            {/* Bullets de características clave */}
-            <div className="grid grid-cols-2 gap-3 pt-1 sm:grid-cols-2">
-              <div className="flex items-center gap-2 text-xs font-medium text-white/90">
-                <CheckCircle2 className="h-4 w-4 text-secondary shrink-0" />
-                <span>Compensación Bowditch en tiempo real</span>
+              <ul className="mt-8 grid gap-px border border-border sm:grid-cols-2">
+                {features.map((f, i) => (
+                  <li key={f} className="flex items-baseline gap-3 bg-[var(--ink)] p-4 text-sm">
+                    <span className="coord-label text-secondary">{String(i + 1).padStart(2, "0")}</span>
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Magnetic>
+                  <Button asChild size="lg" className="h-14 rounded-full bg-secondary px-8 text-base font-semibold text-secondary-foreground hover:bg-accent">
+                    <Link href="/herramientas">
+                      Abrir la herramienta
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </Magnetic>
               </div>
-              <div className="flex items-center gap-2 text-xs font-medium text-white/90">
-                <CheckCircle2 className="h-4 w-4 text-secondary shrink-0" />
-                <span>Exporta a AutoCAD (.DXF) y Excel (.CSV)</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs font-medium text-white/90">
-                <CheckCircle2 className="h-4 w-4 text-secondary shrink-0" />
-                <span>MAGNA-SIRGAS Origen Único CTM12</span>
-              </div>
-              <div className="flex items-center gap-2 text-xs font-medium text-white/90">
-                <CheckCircle2 className="h-4 w-4 text-secondary shrink-0" />
-                <span>Visualizador 2D interactivo con cotas</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Button
-                asChild
-                size="lg"
-                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-lg shadow-secondary/20 font-bold"
-              >
-                <Link href="/herramientas">
-                  Probar Herramienta Principal
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="border-white/20 bg-white/5 text-white hover:bg-white/10"
-              >
-                <Link href="/herramientas">
-                  Ver Ejemplos Predefinidos
-                </Link>
-              </Button>
-            </div>
+            </Reveal>
           </div>
 
-          {/* Lado Derecho: Tarjeta Interactiva / Preview Tecnológico */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-2xl border border-white/15 bg-card/40 p-6 backdrop-blur-xl shadow-2xl space-y-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary">
-                    <Compass className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-white block">Levantamiento Finca Modelo</span>
-                    <span className="text-[11px] text-white/50">Precisión Relativa 1 : 18,500</span>
-                  </div>
+          {/* The "instrument" */}
+          <div className="lg:col-span-6">
+            <div data-instrument className="frame-ticks border border-border bg-card/60 p-6 backdrop-blur-sm">
+              <div className="flex items-center justify-between border-b border-border pb-4">
+                <div>
+                  <span className="block text-sm font-semibold">Levantamiento Finca Modelo</span>
+                  <span className="coord-label text-muted-foreground">Precisión relativa 1 : 18.500</span>
                 </div>
-                <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">
-                  Alta Precisión
+                <span className="coord-label rounded-full border border-secondary/40 bg-secondary/15 px-3 py-1 text-secondary">
+                  Cierra
                 </span>
               </div>
 
-              {/* Vista previa gráfica del polígono simulado */}
-              <div className="relative w-full h-36 rounded-xl bg-black/30 border border-white/10 overflow-hidden flex items-center justify-center">
-                <svg className="w-full h-full p-3" viewBox="0 0 200 120">
-                  {/* Grilla sutil */}
-                  <line x1="0" y1="40" x2="200" y2="40" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 2" />
-                  <line x1="0" y1="80" x2="200" y2="80" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 2" />
-                  <line x1="70" y1="0" x2="70" y2="120" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 2" />
-                  <line x1="140" y1="0" x2="140" y2="120" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 2" />
-
-                  {/* Polígono estilizado */}
+              <div className="relative mt-5 aspect-[5/3] w-full overflow-hidden border border-border bg-black/25">
+                <svg className="h-full w-full p-4" viewBox="0 0 200 125">
+                  {[40, 80].map((y) => (
+                    <line key={y} x1="0" y1={y} x2="200" y2={y} stroke="rgba(255,255,255,0.08)" strokeDasharray="2 2" />
+                  ))}
+                  {[70, 140].map((x) => (
+                    <line key={x} x1={x} y1="0" x2={x} y2="125" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 2" />
+                  ))}
+                  <polygon data-poly-fill points="30,80 70,25 150,35 175,90 95,105" fill="rgba(76,166,73,0.16)" />
                   <polygon
+                    data-poly
                     points="30,80 70,25 150,35 175,90 95,105"
-                    fill="rgba(76, 166, 73, 0.2)"
+                    fill="none"
                     stroke="#4CA649"
-                    strokeWidth="2"
+                    strokeWidth="1.6"
                     strokeLinejoin="round"
                   />
-
-                  {/* Puntos de vértice */}
-                  <circle cx="30" cy="80" r="3.5" fill="#ffffff" />
-                  <circle cx="70" cy="25" r="3.5" fill="#ffffff" />
-                  <circle cx="150" cy="35" r="3.5" fill="#ffffff" />
-                  <circle cx="175" cy="90" r="3.5" fill="#ffffff" />
-                  <circle cx="95" cy="105" r="3.5" fill="#ffffff" />
-
-                  <text x="70" y="20" fill="#ffffff" fontSize="9" fontWeight="bold">P1</text>
-                  <text x="155" y="32" fill="#ffffff" fontSize="9" fontWeight="bold">P2</text>
-                  <text x="180" y="94" fill="#ffffff" fontSize="9" fontWeight="bold">P3</text>
-                  <text x="95" y="116" fill="#ffffff" fontSize="9" fontWeight="bold">P4</text>
-                  <text x="15" y="85" fill="#ffffff" fontSize="9" fontWeight="bold">P5</text>
+                  {vertices.map((v) => (
+                    <g key={v.label} data-vertex>
+                      <circle cx={v.x} cy={v.y} r="3" fill="#fff" />
+                      <circle cx={v.x} cy={v.y} r="6" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="0.6" />
+                      <text x={v.lx} y={v.ly} fill="#fff" fontSize="8" fontFamily="var(--font-mono)">
+                        {v.label}
+                      </text>
+                    </g>
+                  ))}
                 </svg>
-
-                <div className="absolute top-2 right-2 text-[10px] font-mono text-white/50">
-                  CTM12 (EPSG:9377)
-                </div>
+                <span className="coord-label absolute right-3 top-3 text-muted-foreground">CTM12 · EPSG:9377</span>
               </div>
 
-              {/* Indicadores rápidos */}
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-lg bg-white/5 border border-white/10 p-2">
-                  <span className="text-[10px] text-white/50 block">Superficie</span>
-                  <span className="text-xs font-bold text-white font-mono">15,482 m²</span>
-                </div>
-                <div className="rounded-lg bg-white/5 border border-white/10 p-2">
-                  <span className="text-[10px] text-white/50 block">Hectáreas</span>
-                  <span className="text-xs font-bold text-secondary font-mono">1.548 ha</span>
-                </div>
-                <div className="rounded-lg bg-white/5 border border-white/10 p-2">
-                  <span className="text-[10px] text-white/50 block">Fanegadas</span>
-                  <span className="text-xs font-bold text-white font-mono">2.419 Plz</span>
-                </div>
+              <div className="mt-5 grid grid-cols-3 gap-px border border-border bg-border">
+                {[
+                  { k: "Superficie", v: "15.482 m²" },
+                  { k: "Hectáreas", v: "1,548 ha", accent: true },
+                  { k: "Fanegadas", v: "2,419" },
+                ].map((r) => (
+                  <div key={r.k} data-readout className="bg-card p-3">
+                    <span className="coord-label block text-muted-foreground">{r.k}</span>
+                    <span className={`font-mono text-lg ${r.accent ? "text-secondary" : ""}`}>{r.v}</span>
+                  </div>
+                ))}
               </div>
 
-              {/* Botón rápido de DXF */}
               <Link
                 href="/herramientas"
-                className="flex items-center justify-between rounded-xl bg-secondary/15 border border-secondary/30 p-2.5 text-xs text-secondary font-semibold hover:bg-secondary/25 transition-all"
+                className="group mt-5 flex items-center justify-between border border-secondary/30 bg-secondary/10 px-4 py-3 text-sm font-semibold text-secondary transition-colors hover:bg-secondary/20"
               >
-                <div className="flex items-center gap-2">
+                <span className="flex items-center gap-2">
                   <Download className="h-4 w-4" />
-                  <span>Exportación directa AutoCAD (.DXF)</span>
-                </div>
-                <ArrowRight className="h-4 w-4" />
+                  Exportación directa AutoCAD (.DXF)
+                </span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
