@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page-hero"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -10,10 +11,11 @@ export const metadata: Metadata = {
 
 export default function CookiesPolicyPage() {
   return (
-    <main className="min-h-screen bg-background pt-24">
+    <main className="min-h-screen bg-background">
+      <PageHero size="md" eyebrow="Legal" breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Politica de Cookies" }]} title="Politica de Cookies" />
       <div className="container mx-auto max-w-4xl px-4 py-16 lg:px-8">
-        <h1 className="text-4xl font-bold text-foreground">Politica de Cookies</h1>
-        <div className="mt-8 space-y-6 text-base leading-8 text-muted-foreground">
+        
+        <div className="space-y-6 text-base leading-8 text-muted-foreground">
           <p>
             Este sitio puede utilizar cookies tecnicas y herramientas de analitica para mejorar
             la experiencia de navegacion y entender que contenidos generan mas interes.

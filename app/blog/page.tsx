@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { StructuredData } from "@/components/structured-data"
+import { PageHero } from "@/components/page-hero"
 import { BlogCatalog } from "@/components/blog-catalog"
 import { getAllBlogPosts } from "@/lib/blog"
 import { absoluteUrl, siteConfig } from "@/lib/site-config"
@@ -24,7 +25,7 @@ export default function BlogIndexPage() {
   const posts = getAllBlogPosts()
 
   return (
-    <main className="min-h-screen bg-background pt-24">
+    <main className="min-h-screen bg-background">
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -41,21 +42,12 @@ export default function BlogIndexPage() {
         }}
       />
 
-      <section className="border-b border-border bg-[radial-gradient(circle_at_top,rgba(77,104,140,0.14),transparent_40%),linear-gradient(180deg,rgba(76,166,73,0.1),transparent_65%)]">
-        <div className="container mx-auto px-4 py-20 lg:px-8 lg:py-28">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-secondary">
-            Blog y recursos
-          </p>
-          <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-            Guias y recursos para tomar mejores decisiones topograficas
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
-            {posts.length} articulos sobre georreferenciacion, fotogrametria, gestion predial y
-            buenas practicas para proyectos en Colombia. Filtre por tema para encontrar lo que
-            necesita.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Blog y recursos"
+        breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Blog" }]}
+        title={<>Guías para mejores decisiones <span className="text-secondary">topográficas</span></>}
+        description={`${posts.length} artículos sobre georreferenciación, fotogrametría, gestión predial y buenas prácticas para proyectos en Colombia.`}
+      />
 
       <section className="container mx-auto px-4 py-16 lg:px-8">
         <BlogCatalog posts={posts} />

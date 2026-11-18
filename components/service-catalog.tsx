@@ -147,13 +147,13 @@ export function ServiceCatalog({ className = "" }: { className?: string }) {
               type="button"
               onClick={() => setActiveCategory(cat.id)}
               className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                activeCategory === cat.id ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                activeCategory === cat.id ? "text-background" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {activeCategory === cat.id && (
                 <motion.span
                   layoutId="activeServiceCategory"
-                  className="absolute inset-0 rounded-full bg-primary"
+                  className="absolute inset-0 rounded-full bg-foreground"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}

@@ -17,6 +17,10 @@ import {
 } from "lucide-react"
 import { StructuredData } from "@/components/structured-data"
 import { ContourBackground } from "@/components/contour-background"
+import { SplitHeading } from "@/components/motion/split-heading"
+import { Reveal } from "@/components/motion/reveal"
+import { ProcessTimeline } from "@/components/motion/process-timeline"
+import { RevealImage } from "@/components/motion/reveal-image"
 import { getAllBlogPosts } from "@/lib/blog"
 import { absoluteUrl, siteConfig, buildWhatsAppUrl } from "@/lib/site-config"
 import { servicesData, servicesDataBySlug, categoryOfService } from "@/lib/services-data"
@@ -83,7 +87,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   )
 
   return (
-    <main className="min-h-screen bg-background pt-24">
+    <main className="min-h-screen bg-background">
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -118,10 +122,10 @@ export default async function ServiceDetailPage({ params }: Props) {
       )}
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <ContourBackground variant="subtle" />
-        <div className="container relative z-10 mx-auto px-4 py-16 lg:px-8 lg:py-20">
-          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-sm text-muted-foreground">
+      <section className="grid-bg relative overflow-hidden border-b border-border">
+        <ContourBackground variant="hero" />
+        <div className="container relative z-10 mx-auto px-4 pb-20 pt-32 lg:px-8 lg:pt-40">
+          <nav aria-label="Breadcrumb" className="coord-label mb-10 flex flex-wrap items-center gap-1.5 text-muted-foreground">
             <Link href="/" className="transition-colors hover:text-foreground">Inicio</Link>
             <ChevronRight className="h-3.5 w-3.5" />
             <Link href="/servicios" className="transition-colors hover:text-foreground">Servicios</Link>
@@ -137,9 +141,9 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </span>
               </div>
 
-              <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+              <SplitHeading as="h1" immediate className="type-headline max-w-4xl text-foreground">
                 {service.title}
-              </h1>
+              </SplitHeading>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
                 {service.overview}
               </p>
@@ -176,16 +180,13 @@ export default async function ServiceDetailPage({ params }: Props) {
             </div>
 
             <div className="relative animate-in fade-in slide-in-from-bottom-6 duration-700 delay-150">
-              <div className={`overflow-hidden rounded-[2rem] border bg-card shadow-xl ${colors.border}`}>
-                <div className="relative aspect-[16/11] overflow-hidden">
-                  <Image src={service.image} alt={service.title} fill className="object-cover" priority />
-                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 via-transparent to-transparent" />
-                </div>
+              <div className="frame-ticks border border-border bg-card p-2">
+                <RevealImage src={service.image} alt={service.title} className="aspect-[16/11]" sizes="(min-width: 1024px) 45vw, 100vw" />
               </div>
 
-              <div className={`absolute -bottom-6 left-6 max-w-[220px] rounded-2xl border bg-card p-4 shadow-xl ${colors.border}`}>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Precisión obtenida</span>
-                <p className="mt-1 text-sm font-bold text-foreground">{precisionShort}</p>
+              <div className="absolute -bottom-6 left-6 max-w-[240px] border border-border bg-card p-4 shadow-xl">
+                <span className="coord-label text-muted-foreground">Precisión obtenida</span>
+                <p className="mt-1 font-mono text-sm text-foreground">{precisionShort}</p>
               </div>
             </div>
           </div>
@@ -193,8 +194,8 @@ export default async function ServiceDetailPage({ params }: Props) {
       </section>
 
       {/* Three info cards */}
-      <section className="container mx-auto grid gap-6 px-4 py-20 lg:grid-cols-3 lg:px-8">
-        <article className="rounded-3xl border border-border bg-card p-8 transition-shadow hover:shadow-md">
+      <section className="container mx-auto grid gap-4 px-4 py-24 lg:grid-cols-3 lg:px-8">
+        <Reveal className="frame-ticks border border-border bg-card p-8">
           <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl ${colors.bg}`}>
             <Package className={`h-5 w-5 ${colors.text}`} />
           </div>
@@ -207,9 +208,9 @@ export default async function ServiceDetailPage({ params }: Props) {
               </li>
             ))}
           </ul>
-        </article>
+        </Reveal>
 
-        <article className="rounded-3xl border border-border bg-card p-8 transition-shadow hover:shadow-md">
+        <Reveal className="frame-ticks border border-border bg-card p-8">
           <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl ${colors.bg}`}>
             <Target className={`h-5 w-5 ${colors.text}`} />
           </div>
@@ -222,53 +223,41 @@ export default async function ServiceDetailPage({ params }: Props) {
               </li>
             ))}
           </ul>
-        </article>
+        </Reveal>
 
-        <article className="rounded-3xl border border-border bg-card p-8 transition-shadow hover:shadow-md">
+        <Reveal className="frame-ticks border border-border bg-card p-8">
           <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl ${colors.bg}`}>
             <Workflow className={`h-5 w-5 ${colors.text}`} />
           </div>
           <h2 className="text-xl font-semibold text-foreground">Cómo trabajamos</h2>
-          <ol className="relative mt-6 space-y-6 border-l border-border pl-6">
-            {service.process.map((item, index) => (
-              <li key={item} className="relative text-sm text-muted-foreground">
-                <span className={`absolute -left-[31px] flex h-6 w-6 items-center justify-center rounded-full border-2 border-background text-[11px] font-bold text-white ${colors.solid}`}>
-                  {index + 1}
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ol>
-        </article>
+          <ProcessTimeline steps={service.process} />
+        </Reveal>
       </section>
 
       {/* Precision Technical Specifications Datasheet */}
-      <section className="relative overflow-hidden border-t border-border bg-muted/20 py-20">
+      <section className="section-dark grid-bg relative overflow-hidden py-24">
+        <ContourBackground variant="section" tone="light" />
         <div className="container relative z-10 mx-auto max-w-5xl px-4 lg:px-8">
           <div className="mx-auto mb-16 max-w-3xl text-center">
-            <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              Rigor Metodológico
-            </span>
-            <h2 className="text-3xl font-bold text-foreground">
-              Ficha Técnica de Precisión
-            </h2>
+            <span className="coord-label text-secondary">Rigor metodológico</span>
+            <SplitHeading className="type-headline mt-4">Ficha técnica de precisión</SplitHeading>
             <p className="mt-4 text-muted-foreground">
               Especificaciones de instrumentación, estándares de calibración y tolerancias aplicadas en la ejecución técnica de este servicio.
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
             {[
               { icon: Settings2, label: "Instrumentación de Campo", title: "Equipamiento Principal", value: service.specs.equipment },
               { icon: Ruler, label: "Margen de Tolerancia", title: "Precisión Obtenida", value: service.specs.precision },
               { icon: FileOutput, label: "Formatos de Entrega", title: "Estándar de Archivos", value: service.specs.formats },
               { icon: ShieldCheck, label: "Marco Regulatorio", title: "Normativa Aplicable", value: service.specs.standards },
             ].map((spec) => (
-              <div key={spec.label} className="rounded-3xl border border-border bg-card p-8 shadow-sm">
+              <div key={spec.label} className="bg-[var(--ink)] p-8">
                 <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-lg ${colors.bg}`}>
                   <spec.icon className={`h-5 w-5 ${colors.text}`} />
                 </div>
-                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-secondary">{spec.label}</span>
+                <span className="coord-label mb-2 block text-secondary">{spec.label}</span>
                 <h3 className="mb-2 text-lg font-bold text-foreground">{spec.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{spec.value}</p>
               </div>
@@ -282,18 +271,14 @@ export default async function ServiceDetailPage({ params }: Props) {
         <section className="relative overflow-hidden border-t border-border bg-background py-20">
           <div className="container relative z-10 mx-auto max-w-4xl px-4 lg:px-8">
             <div className="mx-auto mb-12 max-w-2xl text-center">
-              <span className="mb-4 inline-block rounded-full border border-secondary/20 bg-secondary/10 px-4 py-1.5 text-sm font-medium text-secondary">
-                Preguntas Frecuentes
-              </span>
-              <h2 className="text-3xl font-bold text-foreground">
-                Respuestas a tus dudas sobre este servicio
-              </h2>
+              <span className="coord-label text-secondary">Preguntas frecuentes</span>
+              <SplitHeading className="type-headline mt-4 text-foreground">Respuestas a sus dudas</SplitHeading>
               <p className="mt-4 text-muted-foreground">
                 Aclaramos las inquietudes técnicas, logísticas y de plazos más comunes al contratar este servicio.
               </p>
             </div>
 
-            <div className="mx-auto rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8">
+            <div className="frame-ticks mx-auto border border-border bg-card p-6 sm:p-8">
               <Accordion type="single" collapsible className="w-full">
                 {service.faqs.map((faq, index) => (
                   <AccordionItem key={`faq-${index}`} value={`faq-${index}`} className="border-border">
@@ -312,29 +297,28 @@ export default async function ServiceDetailPage({ params }: Props) {
       )}
 
       {/* Final CTA band */}
-      <section className="relative overflow-hidden bg-primary py-16">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full border border-white/15" />
-        <div className="pointer-events-none absolute -bottom-16 -left-16 h-72 w-72 rounded-full border border-white/10" />
+      <section className="section-dark relative overflow-hidden py-20">
+        <ContourBackground variant="subtle" tone="light" />
         <div className="container relative z-10 mx-auto flex flex-col items-center gap-6 px-4 text-center lg:flex-row lg:justify-between lg:px-8 lg:text-left">
           <div>
-            <h2 className="text-2xl font-bold text-primary-foreground md:text-3xl">
+            <h2 className="type-headline max-w-3xl">
               ¿Listo para solicitar {service.title.toLowerCase()}?
             </h2>
-            <p className="mt-2 text-primary-foreground/75">Respuesta y cotización formal en menos de 24 horas.</p>
+            <p className="coord-label mt-4 text-muted-foreground">Respuesta y cotización formal en menos de 24 horas.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             <a
               href={quoteUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-white/90"
+              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
             >
               <MessageCircle className="h-4 w-4" />
               Cotizar por WhatsApp
             </a>
             <Link
               href="/servicios"
-              className="inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:border-white"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-semibold transition-colors hover:border-secondary hover:text-secondary"
             >
               Ver todos los servicios
             </Link>
@@ -368,11 +352,9 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="overflow-hidden rounded-3xl border border-border bg-card transition-shadow hover:shadow-lg"
+                  className="group overflow-hidden border border-border bg-card transition-colors hover:border-secondary/50"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image src={post.image} alt={post.title} fill className="object-cover" />
-                  </div>
+                  <RevealImage src={post.image} alt={post.title} className="aspect-[16/10]" sizes="(min-width: 768px) 50vw, 100vw" />
                   <div className="p-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
                       {post.category}

@@ -2,9 +2,11 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, CheckCircle2, MessageCircle, MapPin, Award, Compass, HeartHandshake } from "lucide-react"
+import { ArrowRight, CheckCircle2, MessageCircle, Award, Compass, HeartHandshake } from "lucide-react"
 import { StructuredData } from "@/components/structured-data"
 import { ContourBackground } from "@/components/contour-background"
+import { PageHero } from "@/components/page-hero"
+import { SplitHeading } from "@/components/motion/split-heading"
 import { servicesData } from "@/lib/services-data"
 import { citiesData, citiesDataBySlug } from "@/lib/cities-data"
 import { absoluteUrl, siteConfig } from "@/lib/site-config"
@@ -62,7 +64,7 @@ export default async function CitySEOPage({ params }: Props) {
   const whatsAppUrl = `https://wa.me/573226219982?text=Hola,%20me%20interesa%20recibir%20informacion%20sobre%20sus%20servicios%20de%20topografia%20en%20${encodeURIComponent(cityData.name)}`
 
   return (
-    <main className="min-h-screen bg-background pt-24 overflow-hidden">
+    <main className="min-h-screen overflow-hidden bg-background">
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -81,81 +83,60 @@ export default async function CitySEOPage({ params }: Props) {
         }}
       />
 
-      {/* Geolocalized Hero Section */}
-      <section className="relative border-b border-border bg-[radial-gradient(circle_at_top_right,rgba(77,104,140,0.12),transparent_40%),radial-gradient(circle_at_left,rgba(76,166,73,0.14),transparent_35%)] py-20 lg:py-28">
-        <ContourBackground variant="hero" />
-        
-        <div className="container relative z-10 mx-auto px-4 lg:px-8">
-          <div className="max-w-4xl">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-secondary/20 bg-secondary/10 px-4 py-1.5 text-sm font-medium text-secondary">
-              <MapPin className="h-4 w-4" />
-              Servicios en {cityData.name}, {cityData.region}
-            </span>
-            <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl text-balance leading-tight">
-              Ingeniería y precisión topográfica en{" "}
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                {cityData.name}
-              </span>
-            </h1>
-            <p className="mt-6 text-lg md:text-xl leading-relaxed text-muted-foreground max-w-3xl">
-              {cityData.intro} Brindamos soporte de alta precisión con total movilidad operativa en {cityData.name} y municipios aledaños.
+      <PageHero
+        eyebrow={`Servicios en ${cityData.name}, ${cityData.region}`}
+        breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Cobertura" }, { label: cityData.name }]}
+        title={<>Precisión topográfica en <span className="text-secondary">{cityData.name}</span></>}
+        description={`${cityData.intro} Brindamos soporte de alta precisión con total movilidad operativa en ${cityData.name} y municipios aledaños.`}
+      >
+        {!isEpicenter && (
+          <div className="frame-ticks mt-8 flex max-w-2xl items-start gap-3 border border-border bg-card/70 p-5 backdrop-blur-sm">
+            <Award className="mt-0.5 h-5 w-5 flex-none text-secondary" />
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              <strong className="text-foreground">Epicentro técnico</strong>: nuestro centro de operaciones está en <strong className="text-foreground">Pitalito, Huila</strong>, con plena movilidad y equipos de doble frecuencia para respaldar sus obras en {cityData.name} y {cityData.region}.
             </p>
-
-            {!isEpicenter && (
-              <div className="mt-6 p-4 rounded-2xl bg-primary/5 border border-primary/10 max-w-2xl flex gap-3 items-start">
-                <Award className="h-5 w-5 text-primary flex-none mt-0.5" />
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  <strong>Epicentro Técnico</strong>: Nuestro centro de operaciones principal se ubica en <strong>Pitalito, Huila</strong>. Sin embargo, contamos con plena movilidad y equipamiento de doble frecuencia para respaldar tus obras y mediciones con exactitud y tiempos de respuesta ágiles en todo el territorio de {cityData.name} y {cityData.region}.
-                </p>
-              </div>
-            )}
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href={whatsAppUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-secondary-foreground shadow-lg hover:bg-secondary/90 transition-all hover:-translate-y-0.5"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Cotizar en {cityData.name}
-              </a>
-              <Link
-                href="/#contacto"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground hover:bg-muted transition-all"
-              >
-                Ir al formulario
-              </Link>
-            </div>
           </div>
+        )}
+        <div className="mt-10 flex flex-wrap gap-4">
+          <a
+            href={whatsAppUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-14 items-center gap-2 rounded-full bg-foreground px-8 text-sm font-semibold text-background transition-colors hover:bg-secondary"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Cotizar en {cityData.name}
+          </a>
+          <Link
+            href="/#contacto"
+            className="inline-flex h-14 items-center gap-2 rounded-full border border-border bg-background/60 px-8 text-sm font-semibold text-foreground backdrop-blur transition-colors hover:border-secondary hover:text-secondary"
+          >
+            Ir al formulario
+          </Link>
         </div>
-      </section>
+      </PageHero>
 
       {/* Services Showcase for City */}
-      <section className="container mx-auto px-4 py-20 lg:px-8">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-            Nuestra Cobertura
-          </span>
-          <h2 className="text-3xl font-bold text-foreground md:text-4xl">
-            Soluciones para Ingeniería e Infraestructura en {cityData.name}
-          </h2>
+      <section className="container mx-auto px-4 py-24 lg:px-8 lg:py-32">
+        <div className="mb-16 max-w-3xl">
+          <span className="coord-label text-secondary">01 — Nuestra cobertura</span>
+          <SplitHeading className="type-headline mt-4 text-foreground">Soluciones de ingeniería en {cityData.name}</SplitHeading>
           <p className="mt-4 text-muted-foreground">
             Ofrecemos un portafolio completo con especificaciones técnicas rigurosas y equipos calibrados.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
           {servicesData.map((service) => (
             <article
               key={service.slug}
-              className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm hover:shadow-lg transition-shadow"
+              className="group flex flex-col"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
-                <Image src={service.image} alt={service.title} fill className="object-cover" />
+                <Image src={service.image} alt={service.title} fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-foreground line-clamp-1">{service.title}</h3>
+              <div className="pt-5">
+                <h3 className="text-xl font-semibold tracking-tight text-foreground line-clamp-1">{service.title}</h3>
                 <p className="mt-3 text-sm text-muted-foreground line-clamp-2">{service.shortDescription}</p>
                 <ul className="mt-5 space-y-3">
                   {service.highlights.map((item) => (
@@ -173,7 +154,7 @@ export default async function CitySEOPage({ params }: Props) {
                     Ver especificaciones
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Disponible</span>
+                  <span className="coord-label text-secondary">Disponible</span>
                 </div>
               </div>
             </article>
@@ -182,36 +163,33 @@ export default async function CitySEOPage({ params }: Props) {
       </section>
 
       {/* Corporate Values */}
-      <section className="bg-muted/30 border-y border-border relative py-20 overflow-hidden">
+      <section className="section-dark grid-bg relative overflow-hidden py-24 lg:py-32">
+        <ContourBackground variant="section" tone="light" />
         <div className="container relative z-10 mx-auto px-4 lg:px-8 max-w-5xl">
           <div className="mx-auto mb-16 text-center max-w-3xl">
-            <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              Nuestros Pilares
-            </span>
-            <h2 className="text-3xl font-bold text-foreground">
-              Rigor Técnico y Valores de Precisión
-            </h2>
+            <span className="coord-label text-secondary">02 — Nuestros pilares</span>
+            <SplitHeading className="type-headline mt-4">Rigor técnico y valores de precisión</SplitHeading>
             <p className="mt-4 text-muted-foreground">
               Aseguramos la fiabilidad geométrica y el respaldo normativo que sus mediciones en {cityData.name} exigen.
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-3">
-            <div className="rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
+          <div className="grid gap-px border border-border bg-border sm:grid-cols-3">
+            <div className="bg-[var(--ink)] p-8 text-center">
               <div className="w-12 h-12 mb-5 rounded-2xl bg-secondary/10 flex items-center justify-center mx-auto">
                 <Compass className="w-6 h-6 text-secondary" />
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Precisión Absoluta</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">Instrumentación calibrada de alta gama y tolerancias milimétricas en campo.</p>
             </div>
-            <div className="rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
+            <div className="bg-[var(--ink)] p-8 text-center">
               <div className="w-12 h-12 mb-5 rounded-2xl bg-secondary/10 flex items-center justify-center mx-auto">
                 <Award className="w-6 h-6 text-secondary" />
               </div>
               <h3 className="text-lg font-bold text-foreground mb-2">Respaldo Legal</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">Profesionales matriculados con firmas certificadas aptas para trámites catastrales e IGAC.</p>
             </div>
-            <div className="rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
+            <div className="bg-[var(--ink)] p-8 text-center">
               <div className="w-12 h-12 mb-5 rounded-2xl bg-secondary/10 flex items-center justify-center mx-auto">
                 <HeartHandshake className="w-6 h-6 text-secondary" />
               </div>
@@ -222,40 +200,27 @@ export default async function CitySEOPage({ params }: Props) {
         </div>
       </section>
 
-      {/* City CTA Section */}
-      <section className="border-t border-white/10 bg-gradient-to-b from-[#111C28] to-[#0B1520] text-white py-16 relative overflow-hidden">
-        <svg className="absolute inset-0 w-full h-full opacity-[0.06] pointer-events-none" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="cityCtaContour" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="rgb(76, 166, 73)" stopOpacity="1" />
-              <stop offset="100%" stopColor="rgb(77, 104, 140)" stopOpacity="0.5" />
-            </linearGradient>
-          </defs>
-          <ellipse cx="100" cy="200" rx="150" ry="100" fill="none" stroke="url(#cityCtaContour)" strokeWidth="1.5" />
-          <ellipse cx="100" cy="200" rx="230" ry="150" fill="none" stroke="url(#cityCtaContour)" strokeWidth="1.5" />
-          <ellipse cx="100" cy="200" rx="310" ry="200" fill="none" stroke="url(#cityCtaContour)" strokeWidth="1.5" />
-          <ellipse cx="900" cy="50" rx="120" ry="80" fill="none" stroke="url(#cityCtaContour)" strokeWidth="1.5" />
-          <ellipse cx="900" cy="50" rx="190" ry="130" fill="none" stroke="url(#cityCtaContour)" strokeWidth="1.5" />
-        </svg>
-
-        <div className="container relative z-10 mx-auto px-4 lg:px-8 text-center max-w-3xl">
-          <h2 className="text-3xl font-bold mb-4">¿Tiene requerimientos en {cityData.name}?</h2>
-          <p className="text-white/70 text-lg mb-8 leading-relaxed">
-            Consúltenos sin costo. Reciba soporte técnico personalizado y presupuestos ajustados a la faja vial, predio rural o levantamiento geodésico que necesite en {cityData.name}.
+      <section className="relative overflow-hidden border-t border-border bg-muted/40 py-24 lg:py-32">
+        <ContourBackground variant="subtle" />
+        <div className="container relative z-10 mx-auto max-w-4xl px-4 text-center lg:px-8">
+          <span className="coord-label text-secondary">Hablemos</span>
+          <SplitHeading className="type-headline mt-6 text-foreground">¿Tiene requerimientos en {cityData.name}?</SplitHeading>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Consúltenos sin costo. Soporte técnico personalizado y presupuestos ajustados a la faja vial, predio rural o levantamiento geodésico que necesite en {cityData.name}.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
             <a
               href={whatsAppUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3.5 text-sm font-semibold text-secondary-foreground shadow-lg hover:bg-secondary/90 transition-colors"
+              className="inline-flex h-14 items-center gap-2 rounded-full bg-secondary px-8 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
             >
               <MessageCircle className="h-4 w-4" />
-              Hablar con un Ingeniero
+              Hablar con un ingeniero
             </a>
             <Link
               href="/#contacto"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
+              className="inline-flex h-14 items-center gap-2 rounded-full border border-border px-8 text-sm font-semibold text-foreground transition-colors hover:border-secondary hover:text-secondary"
             >
               Enviar correo electrónico
             </Link>

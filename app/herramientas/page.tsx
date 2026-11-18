@@ -21,7 +21,7 @@ import {
   Copy,
   Check,
 } from "lucide-react"
-import { ContourBackground } from "@/components/contour-background"
+import { PageHero } from "@/components/page-hero"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { siteConfig } from "@/lib/site-config"
@@ -331,33 +331,20 @@ export default function HerramientasPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background pt-24 overflow-hidden">
-      {/* Hero Header */}
-      <section className="relative border-b border-border bg-[radial-gradient(circle_at_top_right,rgba(77,104,140,0.14),transparent_45%),radial-gradient(circle_at_left,rgba(76,166,73,0.16),transparent_40%)] py-16 lg:py-20">
-        <ContourBackground variant="hero" />
-
-        <div className="container relative z-10 mx-auto px-4 lg:px-8 max-w-5xl text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-4 py-1.5 backdrop-blur-md">
-            <Sparkles className="h-4 w-4 text-secondary" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-secondary">
-              Suite de Ingeniería Topográfica PECVA
-            </span>
-          </div>
-
-          <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl lg:text-6xl text-balance">
-            Herramientas Topográficas{" "}
-            <span className="bg-gradient-to-r from-secondary via-emerald-400 to-primary bg-clip-text text-transparent">
-              de Alta Precisión
-            </span>
-          </h1>
-
-          <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted-foreground max-w-3xl mx-auto">
-            Plataforma gratuita en línea para cálculo y compensación de poligonales (Bowditch),
-            exportación directa a <strong>AutoCAD (.DXF)</strong> y <strong>Excel (.CSV)</strong>,
-            y transformación geodésica oficial <strong>MAGNA-SIRGAS Origen Nacional CTM12</strong>.
-          </p>
-        </div>
-      </section>
+    <main className="min-h-screen overflow-hidden bg-background">
+      <PageHero
+        size="md"
+        eyebrow="Suite de ingeniería topográfica PECVA"
+        breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Herramientas" }]}
+        title={<>Herramientas topográficas de <span className="text-secondary">alta precisión</span></>}
+        description={
+          <>
+            Plataforma gratuita para cálculo y compensación de poligonales (Bowditch), exportación directa a{" "}
+            <strong className="text-foreground">AutoCAD (.DXF)</strong> y <strong className="text-foreground">Excel (.CSV)</strong>, y
+            transformación geodésica oficial <strong className="text-foreground">MAGNA-SIRGAS Origen Nacional CTM12</strong>.
+          </>
+        }
+      />
 
       {/* Selector de Herramientas (Tabs) */}
       <section className="container mx-auto px-4 py-8 lg:px-8 max-w-6xl">

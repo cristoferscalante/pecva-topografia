@@ -5,6 +5,9 @@ import { notFound } from "next/navigation"
 import { ArrowRight, Calendar, ChevronRight, Clock3, MessageCircle, User } from "lucide-react"
 import { MarkdownRenderer } from "@/components/markdown-renderer"
 import { StructuredData } from "@/components/structured-data"
+import { ContourBackground } from "@/components/contour-background"
+import { SplitHeading } from "@/components/motion/split-heading"
+import { RevealImage } from "@/components/motion/reveal-image"
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog"
 import { formatBlogDate, normalizeBlogCategory } from "@/lib/blog-shared"
 import { absoluteUrl, buildWhatsAppUrl, siteConfig } from "@/lib/site-config"
@@ -106,7 +109,7 @@ export default async function BlogArticlePage({ params }: Props) {
   const contactUrl = buildWhatsAppUrl(`Hola PECVA, leí el artículo "${post.title}" y quisiera asesoría profesional.`)
 
   return (
-    <main className="min-h-screen bg-background pt-24">
+    <main className="min-h-screen bg-background">
       {/* Schema.org BlogPosting */}
       <StructuredData
         data={{
@@ -147,9 +150,10 @@ export default async function BlogArticlePage({ params }: Props) {
       )}
 
       <article className="pb-20">
-        <section className="border-b border-border bg-[radial-gradient(circle_at_top_left,rgba(76,166,73,0.16),transparent_35%),linear-gradient(180deg,rgba(77,104,140,0.12),transparent_68%)]">
-          <div className="container mx-auto px-4 py-14 lg:px-8 lg:py-18">
-            <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+        <section className="grid-bg relative overflow-hidden border-b border-border">
+          <ContourBackground variant="subtle" />
+          <div className="container relative z-10 mx-auto px-4 pb-14 pt-32 lg:px-8 lg:pb-20 lg:pt-40">
+            <nav aria-label="Breadcrumb" className="coord-label mb-10 flex flex-wrap items-center gap-1.5 text-muted-foreground">
               <Link href="/" className="transition-colors hover:text-foreground">Inicio</Link>
               <ChevronRight className="h-3.5 w-3.5" />
               <Link href="/blog" className="transition-colors hover:text-foreground">Blog</Link>
@@ -157,13 +161,14 @@ export default async function BlogArticlePage({ params }: Props) {
               <span className="font-medium text-foreground">{post.title}</span>
             </nav>
 
-            <span className="inline-block rounded-full bg-secondary/90 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-secondary-foreground">
+            <span className="coord-label inline-flex items-center gap-3 text-secondary">
+              <span className="h-px w-8 bg-current" />
               {category.label}
             </span>
-            <h1 className="mt-5 max-w-4xl text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+            <SplitHeading as="h1" immediate className="type-headline mt-6 max-w-5xl text-foreground">
               {post.title}
-            </h1>
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+            </SplitHeading>
+            <div className="coord-label mt-8 flex flex-wrap items-center gap-5 text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <User className="h-3.5 w-3.5" />
                 {post.author}
@@ -180,24 +185,17 @@ export default async function BlogArticlePage({ params }: Props) {
           </div>
         </section>
 
-        <section className="container mx-auto grid gap-12 px-4 pt-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
+        <section className="container mx-auto grid gap-12 px-4 pt-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16 lg:px-8">
           <div>
-            <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-[2rem] border border-border shadow-sm">
-              <Image
-                src={post.image}
-                alt={post.title}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 800px"
-              />
+            <div className="frame-ticks mb-12 border border-border p-2">
+              <RevealImage src={post.image} alt={post.title} priority className="aspect-[16/9]" sizes="(max-width: 1024px) 100vw, 800px" />
             </div>
             <MarkdownRenderer content={post.content} />
           </div>
 
-          <aside className="space-y-6 lg:sticky lg:top-24 lg:h-fit">
-            <div className="rounded-[2rem] border border-border bg-card p-6 shadow-sm">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">
+          <aside className="space-y-6 lg:sticky lg:top-28 lg:h-fit">
+            <div className="border border-border bg-card p-6">
+              <p className="coord-label text-secondary">
                 Servicios relacionados
               </p>
               <div className="mt-5 space-y-4">
@@ -214,14 +212,14 @@ export default async function BlogArticlePage({ params }: Props) {
                   <Link
                     key={service.slug}
                     href={`/servicios/${service.slug}`}
-                    className="block rounded-2xl border border-border p-4 transition-colors hover:bg-muted"
+                    className="group block border-t border-border pt-4 first:border-t-0 first:pt-0"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                    <div className="relative aspect-[4/3] overflow-hidden">
                       <Image
                         src={service.image}
                         alt={service.title}
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                         sizes="300px"
                       />
                     </div>
@@ -238,7 +236,7 @@ export default async function BlogArticlePage({ params }: Props) {
               </div>
             </div>
 
-            <div className="rounded-[2rem] border border-primary/20 bg-primary/5 p-6">
+            <div className="section-dark frame-ticks p-6">
               <p className="text-sm font-semibold text-foreground">¿Necesita asesoría profesional?</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Nuestro equipo de ingenieros y topógrafos matriculados ante el CPNT responde
@@ -248,7 +246,7 @@ export default async function BlogArticlePage({ params }: Props) {
                 href={contactUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2.5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-accent"
               >
                 <MessageCircle className="h-4 w-4" />
                 Hablar con un especialista
@@ -257,10 +255,10 @@ export default async function BlogArticlePage({ params }: Props) {
           </aside>
         </section>
 
-        <section className="container mx-auto mt-6 px-4 lg:px-8">
-          <div className="rounded-[2rem] border border-border bg-muted/40 p-8 text-center sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-secondary">Siga explorando</p>
-            <h2 className="mt-3 text-2xl font-bold text-foreground">Más artículos sobre {category.label.toLowerCase()}</h2>
+        <section className="container mx-auto mt-16 px-4 lg:px-8">
+          <div className="grid-bg border border-border p-10 text-center sm:p-16">
+            <p className="coord-label text-secondary">Siga explorando</p>
+            <h2 className="type-headline mx-auto mt-4 max-w-3xl text-foreground">Más artículos sobre {category.label.toLowerCase()}</h2>
             <p className="mx-auto mt-2 max-w-xl text-muted-foreground">
               Revise el resto de nuestras guías técnicas o vuelva al listado completo del blog.
             </p>

@@ -3,6 +3,9 @@ import Link from "next/link"
 import { ArrowRight, Compass, Shield, Zap, Target } from "lucide-react"
 import { StructuredData } from "@/components/structured-data"
 import { ContourBackground } from "@/components/contour-background"
+import { PageHero } from "@/components/page-hero"
+import { SplitHeading } from "@/components/motion/split-heading"
+import { SectionLabel } from "@/components/motion/section-label"
 import { NosotrosGallery } from "@/components/nosotros-gallery"
 import { VideoShowcase } from "@/components/video-showcase"
 import { absoluteUrl, siteConfig } from "@/lib/site-config"
@@ -49,7 +52,7 @@ const valueCards = [
 
 export default function NosotrosPage() {
   return (
-    <main className="min-h-screen bg-background pt-24 overflow-hidden">
+    <main className="min-h-screen overflow-hidden bg-background">
       <StructuredData
         data={{
           "@context": "https://schema.org",
@@ -72,36 +75,19 @@ export default function NosotrosPage() {
         }}
       />
 
-      {/* Hero Section */}
-      <section className="relative border-b border-border bg-[radial-gradient(circle_at_top_right,rgba(77,104,140,0.12),transparent_40%),radial-gradient(circle_at_left,rgba(76,166,73,0.14),transparent_35%)] py-20 lg:py-28">
-        <ContourBackground variant="hero" />
-        
-        <div className="container relative z-10 mx-auto px-4 lg:px-8">
-          <div className="max-w-4xl">
-            <span className="mb-4 inline-block rounded-full border border-secondary/20 bg-secondary/10 px-4 py-1.5 text-sm font-medium text-secondary">
-              Nuestra Trayectoria
-            </span>
-            <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl text-balance">
-              Precisión que define territorios,{" "}
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                respaldada por expertos
-              </span>
-            </h1>
-            <p className="mt-6 text-lg md:text-xl leading-relaxed text-muted-foreground max-w-3xl">
-              Somos un equipo de profesionales apasionados por la ingeniería topográfica. Brindamos servicios integrales en Colombia, con alta precisión, enfoque comercial y soporte normativo estricto en cada medición.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Nuestra trayectoria"
+        breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Nosotros" }]}
+        title={<>Precisión respaldada por <span className="text-secondary">expertos</span></>}
+        description="Somos un equipo de profesionales apasionados por la ingeniería topográfica. Servicios integrales en Colombia, con alta precisión y soporte normativo estricto en cada medición."
+      />
 
       {/* Corporate Identity & Story Section */}
-      <section className="container mx-auto px-4 py-20 lg:px-8 relative">
+      <section className="container mx-auto px-4 py-24 lg:px-8 relative lg:py-32">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div className="space-y-6">
-            <h2 className="text-3xl font-bold text-foreground">
-              +15 años liderando la topografía en Colombia
-            </h2>
-            <div className="h-1 w-20 bg-primary rounded-full" />
+            <SectionLabel index="01">Quiénes somos</SectionLabel>
+            <SplitHeading className="type-headline text-foreground">+15 años liderando la topografía en Colombia</SplitHeading>
             <p className="text-muted-foreground leading-relaxed">
               En <strong>AV Topografía</strong> entendemos que cada plano topográfico es la cimentación de una inversión importante. Ya sea para el trazado de un acueducto, la segregación de un predio o el control volumétrico de una cantera, tratamos cada punto capturado con el máximo rigor técnico.
             </p>
@@ -109,37 +95,37 @@ export default function NosotrosPage() {
               Equipados con tecnología satelital GNSS RTK de alta gama, estaciones totales láser y drones de fotogrametría aérea, cubrimos la geografía colombiana llevando soluciones confiables a constructoras, consorcios viales, entidades del sector público y propietarios privados.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
+              <Button asChild size="lg" className="h-14 rounded-full bg-foreground px-8 text-background hover:bg-secondary">
                 <Link href="/#contacto" className="flex items-center gap-2">
                   <span>Solicitar una Cotización</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="h-14 rounded-full px-8">
                 <Link href="/servicios">Ver Servicios Especializados</Link>
               </Button>
             </div>
           </div>
 
           {/* Stats Highlight Grid */}
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="rounded-3xl border border-border bg-card p-8 shadow-sm">
-              <span className="text-5xl font-extrabold text-primary block mb-2">+15</span>
+          <div className="grid gap-px border border-border bg-border sm:grid-cols-2">
+            <div className="bg-card p-8">
+              <span className="mb-3 block font-mono text-5xl font-medium tracking-tighter text-foreground">+15</span>
               <h3 className="text-lg font-bold text-foreground mb-1">Años de experiencia</h3>
               <p className="text-sm text-muted-foreground">Trayectoria sólida respaldando frentes de obra civil e infraestructura.</p>
             </div>
-            <div className="rounded-3xl border border-border bg-card p-8 shadow-sm">
-              <span className="text-5xl font-extrabold text-secondary block mb-2">100%</span>
+            <div className="bg-card p-8">
+              <span className="mb-3 block font-mono text-5xl font-medium tracking-tighter text-foreground">100%</span>
               <h3 className="text-lg font-bold text-foreground mb-1">Rigurosidad Catastral</h3>
               <p className="text-sm text-muted-foreground">Planos listos y validados para notarías, curadurías e IGAC.</p>
             </div>
-            <div className="rounded-3xl border border-border bg-card p-8 shadow-sm">
-              <span className="text-5xl font-extrabold text-accent block mb-2">±2mm</span>
+            <div className="bg-card p-8">
+              <span className="mb-3 block font-mono text-5xl font-medium tracking-tighter text-foreground">±2mm</span>
               <h3 className="text-lg font-bold text-foreground mb-1">Precisión RTK</h3>
               <p className="text-sm text-muted-foreground">Tolerancias milimétricas en campo utilizando equipos de doble frecuencia.</p>
             </div>
-            <div className="rounded-3xl border border-border bg-card p-8 shadow-sm">
-              <span className="text-5xl font-extrabold text-foreground block mb-2">+500</span>
+            <div className="bg-card p-8">
+              <span className="mb-3 block font-mono text-5xl font-medium tracking-tighter text-foreground">+500</span>
               <h3 className="text-lg font-bold text-foreground mb-1">Mediciones Firmadas</h3>
               <p className="text-sm text-muted-foreground">Clientes respaldados con planos certificados e informes de precisión.</p>
             </div>
@@ -148,28 +134,24 @@ export default function NosotrosPage() {
       </section>
 
       {/* Values Section */}
-      <section className="bg-muted/30 border-y border-border relative py-20 overflow-hidden">
-        <ContourBackground variant="subtle" />
+      <section className="section-dark grid-bg relative overflow-hidden py-24 lg:py-32">
+        <ContourBackground variant="section" tone="light" />
         <div className="container relative z-10 mx-auto px-4 lg:px-8">
           <div className="mx-auto mb-16 max-w-3xl text-center">
-            <span className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              Nuestros Pilares
-            </span>
-            <h2 className="text-3xl font-bold text-foreground md:text-4xl">
-              Valores que guían nuestra precisión
-            </h2>
+            <span className="coord-label text-secondary">02 — Nuestros pilares</span>
+            <SplitHeading className="type-headline mt-4">Valores que guían nuestra precisión</SplitHeading>
             <p className="mt-4 text-muted-foreground">
               Nos regimos bajo estrictos estándares éticos y de ingeniería para brindarte la tranquilidad espacial y legal que tu terreno exige.
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-px border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
             {valueCards.map((card, index) => (
               <article
                 key={index}
-                className="rounded-3xl border border-border bg-card p-8 shadow-sm hover:shadow-md transition-shadow"
+                className="group bg-[var(--ink)] p-8 transition-colors hover:bg-card"
               >
-                <div className="w-12 h-12 mb-6 rounded-2xl bg-secondary/10 flex items-center justify-center">
+                <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-full border border-border transition-colors group-hover:border-secondary">
                   <card.icon className="w-6 h-6 text-secondary" />
                 </div>
                 <h3 className="text-xl font-bold text-foreground mb-3">{card.title}</h3>
@@ -181,47 +163,31 @@ export default function NosotrosPage() {
       </section>
 
       {/* Video Showcase Section */}
-      <section className="container mx-auto px-4 py-20 lg:px-8 border-b border-border bg-[radial-gradient(circle_at_bottom_left,rgba(77,104,140,0.06),transparent_30%)]">
+      <section className="container mx-auto border-b border-border px-4 py-24 lg:px-8">
         <VideoShowcase />
       </section>
 
       {/* Gallery Section */}
-      <section className="container mx-auto px-4 py-20 lg:px-8">
+      <section className="container mx-auto px-4 py-24 lg:px-8">
         <NosotrosGallery />
       </section>
 
-      {/* CTA Section */}
-      <section className="border-t border-white/10 bg-gradient-to-b from-[#111C28] to-[#0B1520] text-white py-16 relative overflow-hidden">
-        {/* Subtle topographic contour lines in background */}
-        <svg className="absolute inset-0 w-full h-full opacity-[0.06] pointer-events-none" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="ctaContour" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="rgb(76, 166, 73)" stopOpacity="1" />
-              <stop offset="100%" stopColor="rgb(77, 104, 140)" stopOpacity="0.5" />
-            </linearGradient>
-          </defs>
-          <ellipse cx="100" cy="200" rx="150" ry="100" fill="none" stroke="url(#ctaContour)" strokeWidth="1.5" />
-          <ellipse cx="100" cy="200" rx="230" ry="150" fill="none" stroke="url(#ctaContour)" strokeWidth="1.5" />
-          <ellipse cx="100" cy="200" rx="310" ry="200" fill="none" stroke="url(#ctaContour)" strokeWidth="1.5" />
-          <ellipse cx="100" cy="200" rx="390" ry="250" fill="none" stroke="url(#ctaContour)" strokeWidth="1.5" />
-          <ellipse cx="900" cy="50" rx="120" ry="80" fill="none" stroke="url(#ctaContour)" strokeWidth="1.5" />
-          <ellipse cx="900" cy="50" rx="190" ry="130" fill="none" stroke="url(#ctaContour)" strokeWidth="1.5" />
-          <ellipse cx="900" cy="50" rx="260" ry="180" fill="none" stroke="url(#ctaContour)" strokeWidth="1.5" />
-        </svg>
-
-        <div className="container relative z-10 mx-auto px-4 lg:px-8 text-center max-w-3xl">
-          <h2 className="text-3xl font-bold mb-4">¿Necesita respaldo técnico profesional?</h2>
-          <p className="text-white/70 text-lg mb-8 leading-relaxed">
-            Consúltenos sin costo. Ofrecemos acompañamiento técnico personalizado y cotizaciones ajustadas a los requerimientos de su obra civil, predio rural o estudio geodésico.
+      <section className="section-dark relative overflow-hidden py-24 lg:py-32">
+        <ContourBackground variant="section" tone="light" />
+        <div className="container relative z-10 mx-auto max-w-4xl px-4 text-center lg:px-8">
+          <span className="coord-label text-secondary">Hablemos</span>
+          <SplitHeading className="type-headline mt-6">¿Necesita respaldo técnico profesional?</SplitHeading>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Consúltenos sin costo. Acompañamiento técnico personalizado y cotizaciones ajustadas a su obra civil, predio rural o estudio geodésico.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Button asChild size="lg" className="h-14 rounded-full bg-secondary px-8 text-secondary-foreground hover:bg-accent">
               <Link href={siteConfig.whatsappHref} target="_blank" rel="noreferrer">
                 Contactar por WhatsApp
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="border-white/20 hover:bg-white/10 text-white bg-transparent hover:text-white">
-              <Link href="/#contacto">Ir al Formulario</Link>
+            <Button asChild variant="outline" size="lg" className="h-14 rounded-full border-border bg-transparent px-8 hover:border-secondary hover:bg-transparent hover:text-secondary">
+              <Link href="/#contacto">Ir al formulario</Link>
             </Button>
           </div>
         </div>
