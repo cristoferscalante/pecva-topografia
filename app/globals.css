@@ -43,6 +43,10 @@
   --sidebar-accent-foreground: oklch(0.22 0.035 240);
   --sidebar-border: oklch(0.88 0.01 240);
   --sidebar-ring: oklch(0.50 0.07 250);
+  /* Cartographic tokens */
+  --ink: oklch(0.19 0.035 245);
+  --ink-foreground: oklch(0.96 0.005 240);
+  --grid-line: oklch(0.50 0.07 250 / 0.07);
 }
 
 .dark {
@@ -78,11 +82,17 @@
   --sidebar-accent-foreground: oklch(0.95 0.003 240);
   --sidebar-border: oklch(0.30 0.02 240);
   --sidebar-ring: oklch(0.60 0.17 140);
+  --ink: oklch(0.13 0.025 245);
+  --ink-foreground: oklch(0.96 0.005 240);
+  --grid-line: oklch(0.95 0.003 240 / 0.05);
 }
 
 @theme inline {
-  --font-sans: 'Aptos', 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', sans-serif;
-  --font-mono: 'Cascadia Code', 'SFMono-Regular', 'Consolas', monospace;
+  --font-sans: var(--font-geist-sans), 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-mono: var(--font-geist-mono), 'Cascadia Code', 'Consolas', monospace;
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-grid-line: var(--grid-line);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -127,6 +137,117 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+}
+
+/* ---------- Cartographic design system ---------- */
+
+/* Fluid display type */
+.text-display {
+  font-size: clamp(2.75rem, 1.6rem + 5.2vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.text-headline {
+  font-size: clamp(2rem, 1.3rem + 3vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+/* Mono survey labels: "N 01°51'  ·  01 / SERVICIOS" */
+.coord-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Survey grid: fine grid + stronger major lines every 4 cells */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(color-mix(in oklch, var(--grid-line) 220%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--grid-line) 220%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px;
+}
+
+/* Dark ink sections (used in both themes) */
+.section-dark {
+  --grid-line: oklch(0.95 0.003 240 / 0.05);
+  --border: oklch(0.32 0.03 245);
+  --muted-foreground: oklch(0.72 0.02 240);
+  --foreground: var(--ink-foreground);
+  --card: oklch(0.23 0.035 245);
+  --card-foreground: var(--ink-foreground);
+  --muted: oklch(0.26 0.03 245);
+  background-color: var(--ink);
+  color: var(--ink-foreground);
+}
+
+/* Crosshair corner ticks for "plan" frames */
+.frame-ticks {
+  position: relative;
+}
+.frame-ticks::before,
+.frame-ticks::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--secondary);
+  pointer-events: none;
+}
+.frame-ticks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+.frame-ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+/* Split text line masks */
+.split-line {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 
