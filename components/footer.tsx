@@ -1,9 +1,10 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
-import { FormEvent, useRef, useState } from "react"
-import { motion, useInView } from "framer-motion"
+import { FormEvent, useState } from "react"
+import { ContourBackground } from "@/components/contour-background"
+import { SplitHeading } from "@/components/motion/split-heading"
+import { CoordTicker } from "@/components/motion/coord-ticker"
 import { ArrowUpRight, Facebook, Instagram, Loader2, Mail } from "lucide-react"
 import { buildMailtoUrl, siteConfig } from "@/lib/site-config"
 import { toast } from "sonner"
@@ -35,49 +36,20 @@ const socialLinks = [
   { icon: Instagram, href: siteConfig.social.instagram, label: "Instagram" },
 ] as const
 
-function FooterLink({
-  href,
-  children,
-  index,
-}: {
-  href: string
-  children: React.ReactNode
-  index: number
-}) {
-  const [isHovered, setIsHovered] = useState(false)
-
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <motion.li
-      initial={{ opacity: 0, x: -10 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.05 }}
-    >
-      <Link
-        href={href}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className="group flex items-center gap-1 text-sm text-background/70 transition-colors hover:text-secondary"
-      >
-        <motion.span animate={{ x: isHovered ? 4 : 0 }} transition={{ duration: 0.2 }}>
+    <li>
+      <Link href={href} className="group inline-flex items-center gap-1 text-sm transition-colors hover:text-secondary">
+        <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
           {children}
-        </motion.span>
-        <motion.span
-          initial={{ opacity: 0, x: -5 }}
-          animate={{ opacity: isHovered ? 1 : 0, x: isHovered ? 0 : -5 }}
-          transition={{ duration: 0.2 }}
-        >
-          <ArrowUpRight className="h-3 w-3 text-secondary" />
-        </motion.span>
+        </span>
+        <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
       </Link>
-    </motion.li>
+    </li>
   )
 }
 
 export function Footer() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  const [hoveredSocial, setHoveredSocial] = useState<number | null>(null)
   const [footerEmail, setFooterEmail] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -125,239 +97,112 @@ export function Footer() {
   }
 
   return (
-    <footer ref={ref} className="relative overflow-hidden bg-gradient-to-b from-[#0B1520] to-[#04080D] border-t border-white/10 text-background">
-      {/* Subtle animated topographic contour lines in footer background */}
-      <svg className="absolute inset-0 w-full h-full opacity-[0.06] pointer-events-none" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="footerContour" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="rgb(76, 166, 73)" stopOpacity="1" />
-            <stop offset="100%" stopColor="rgb(77, 104, 140)" stopOpacity="0.5" />
-          </linearGradient>
-        </defs>
-        {[...Array(6)].map((_, i) => (
-          <motion.ellipse
-            key={`fcontour-${i}`}
-            cx="100"
-            cy="350"
-            rx={150 + i * 80}
-            ry={100 + i * 60}
-            fill="none"
-            stroke="url(#footerContour)"
-            strokeWidth="1.5"
-            animate={{
-              scale: [1, 1.05, 1],
-              rotate: [0, 3, 0]
-            }}
-            transition={{
-              duration: 10 + i * 2,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            style={{ transformOrigin: "100px 350px" }}
-          />
-        ))}
-        {[...Array(6)].map((_, i) => (
-          <motion.ellipse
-            key={`fcontour2-${i}`}
-            cx="900"
-            cy="50"
-            rx={120 + i * 70}
-            ry={80 + i * 50}
-            fill="none"
-            stroke="url(#footerContour)"
-            strokeWidth="1.5"
-            animate={{
-              scale: [1, 1.08, 1],
-              rotate: [0, -4, 0]
-            }}
-            transition={{
-              duration: 12 + i * 2,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            style={{ transformOrigin: "900px 50px" }}
-          />
-        ))}
-      </svg>
+    <footer className="section-dark relative overflow-hidden border-t border-border">
+      <ContourBackground variant="section" tone="light" />
 
-      <div className="container relative z-10 mx-auto px-4 py-16 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <motion.div
-            className="lg:col-span-1"
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-          >
-            <Link href="/" className="group mb-6 flex flex-col">
-              <span className="text-lg font-bold leading-tight text-background transition-colors group-hover:text-secondary">
-                PECVA Topografia
-              </span>
-              <span className="text-xs text-background/60">Topografia Profesional</span>
+      <div className="container relative z-10 mx-auto px-4 lg:px-8">
+        {/* Big CTA */}
+        <div className="border-b border-border py-20 lg:py-28">
+          <span className="coord-label text-secondary">¿Tiene un proyecto en mente?</span>
+          <Link href="/#contacto" className="group mt-6 flex items-end justify-between gap-6">
+            <SplitHeading as="p" className="type-display max-w-5xl transition-colors duration-500 group-hover:text-secondary">
+              Midamos su terreno.
+            </SplitHeading>
+            <span className="mb-3 hidden h-20 w-20 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:rotate-45 group-hover:border-secondary group-hover:bg-secondary md:flex lg:h-28 lg:w-28">
+              <ArrowUpRight className="h-8 w-8" />
+            </span>
+          </Link>
+        </div>
+
+        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Link href="/" className="group flex flex-col">
+              <span className="text-lg font-semibold tracking-tight transition-colors group-hover:text-secondary">PECVA Topografía</span>
+              <span className="coord-label mt-1 text-muted-foreground">Topografía profesional</span>
             </Link>
-            <p className="mb-6 text-sm leading-relaxed text-background/70">
-              Servicios tecnicos de topografia para proyectos de ingenieria, predios, urbanismo y
-              obra civil en Colombia.
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Servicios técnicos de topografía para proyectos de ingeniería, predios, urbanismo y obra civil en Colombia.
             </p>
-
-            <div className="flex gap-3">
-              {socialLinks.map((social, index) => (
-                <motion.a
+            <div className="mt-6 flex gap-3">
+              {socialLinks.map((social) => (
+                <a
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  onHoverStart={() => setHoveredSocial(index)}
-                  onHoverEnd={() => setHoveredSocial(null)}
-                  whileHover={{ y: -4, scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-background/10 transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border transition-colors hover:border-secondary hover:bg-secondary"
                 >
-                  <motion.div
-                    className="absolute inset-0 bg-secondary"
-                    initial={{ y: "100%" }}
-                    animate={{ y: hoveredSocial === index ? "0%" : "100%" }}
-                    transition={{ duration: 0.3 }}
-                  />
-                  <social.icon className="relative z-10 h-5 w-5" />
-                </motion.a>
+                  <social.icon className="h-4 w-4" />
+                </a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <h4 className="mb-6 flex items-center gap-2 font-semibold text-background">
-              Servicios
-              <motion.span
-                className="h-px flex-1 bg-background/20"
-                initial={{ scaleX: 0 }}
-                animate={isInView ? { scaleX: 1 } : {}}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                style={{ originX: 0 }}
-              />
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.servicios.map((link, index) => (
-                <FooterLink key={link.href} href={link.href} index={index}>
-                  {link.label}
-                </FooterLink>
-              ))}
-            </ul>
-          </motion.div>
+          {(
+            [
+              ["Servicios", footerLinks.servicios],
+              ["Empresa", footerLinks.empresa],
+            ] as const
+          ).map(([title, links]) => (
+            <div key={title} className="lg:col-span-2">
+              <h4 className="coord-label mb-6 text-muted-foreground">{title}</h4>
+              <ul className="space-y-3">
+                {links.map((link) => (
+                  <FooterLink key={link.href} href={link.href}>
+                    {link.label}
+                  </FooterLink>
+                ))}
+              </ul>
+            </div>
+          ))}
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <h4 className="mb-6 flex items-center gap-2 font-semibold text-background">
-              Empresa
-              <motion.span
-                className="h-px flex-1 bg-background/20"
-                initial={{ scaleX: 0 }}
-                animate={isInView ? { scaleX: 1 } : {}}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                style={{ originX: 0 }}
-              />
-            </h4>
-            <ul className="space-y-3">
-              {footerLinks.empresa.map((link, index) => (
-                <FooterLink key={link.href} href={link.href} index={index}>
-                  {link.label}
-                </FooterLink>
-              ))}
-            </ul>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <h4 className="mb-6 flex items-center gap-2 font-semibold text-background">
-              Contacto
-              <motion.span
-                className="h-px flex-1 bg-background/20"
-                initial={{ scaleX: 0 }}
-                animate={isInView ? { scaleX: 1 } : {}}
-                transition={{ duration: 0.8, delay: 0.5 }}
-                style={{ originX: 0 }}
-              />
-            </h4>
-            <p className="mb-4 text-sm text-background/70">
-              Reciba noticias del blog o escribanos para aclarar que servicio necesita.
-            </p>
-            <motion.form
-              onSubmit={handleFooterSubmit}
-              className="mb-8 flex gap-2"
-              whileHover={{ scale: 1.02 }}
-            >
+          <div className="lg:col-span-4">
+            <h4 className="coord-label mb-6 text-muted-foreground">Boletín</h4>
+            <p className="mb-4 text-sm text-muted-foreground">Reciba los artículos técnicos del blog en su correo.</p>
+            <form onSubmit={handleFooterSubmit} className="flex items-center gap-2 border-b border-border pb-2 focus-within:border-secondary">
               <input
                 type="email"
                 placeholder="tu@email.com"
+                aria-label="Correo electrónico"
                 value={footerEmail}
                 onChange={(event) => setFooterEmail(event.target.value)}
                 required
                 disabled={isSubmitting}
-                className="flex-1 rounded-lg border border-background/20 bg-background/10 px-4 py-2 text-sm text-background placeholder:text-background/50 transition-colors focus:border-secondary focus:outline-none disabled:opacity-50"
+                className="flex-1 bg-transparent py-2 text-base placeholder:text-muted-foreground/60 focus:outline-none disabled:opacity-50"
               />
-              <motion.button
+              <button
                 type="submit"
                 disabled={isSubmitting}
-                whileHover={{ scale: isSubmitting ? 1 : 1.05 }}
-                whileTap={{ scale: isSubmitting ? 1 : 0.95 }}
-                className="rounded-lg bg-secondary p-2 text-secondary-foreground disabled:opacity-50 flex items-center justify-center min-w-[38px] min-h-[38px]"
+                aria-label="Suscribirse"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-transform hover:scale-105 disabled:opacity-50"
               >
-                {isSubmitting ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  <Mail className="h-5 w-5" />
-                )}
-              </motion.button>
-            </motion.form>
+                {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
+              </button>
+            </form>
 
-            <h4 className="mb-4 text-sm font-semibold text-background">Legal</h4>
+            <h4 className="coord-label mb-4 mt-10 text-muted-foreground">Legal</h4>
             <ul className="space-y-2">
-              {footerLinks.legal.map((link, index) => (
-                <FooterLink key={link.href} href={link.href} index={index}>
+              {footerLinks.legal.map((link) => (
+                <FooterLink key={link.href} href={link.href}>
                   {link.label}
                 </FooterLink>
               ))}
             </ul>
-          </motion.div>
-        </div>
-      </div>
-
-      <motion.div
-        className="relative z-10 border-t border-background/10"
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : {}}
-        transition={{ delay: 0.5 }}
-      >
-        <div className="container mx-auto px-4 py-6 lg:px-8">
-          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-            <p className="text-sm text-background/60">
-              Copyright {new Date().getFullYear()} PECVA Topografia. Todos los derechos reservados.
-            </p>
-            <motion.p
-              className="text-sm text-background/60"
-              whileHover={{ color: "var(--secondary)" }}
-            >
-              Diseñado y desarrollado por{" "}
-              <a
-                href="https://v1tr0.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-secondary underline-offset-4 hover:underline transition-all"
-              >
-                V1TR0
-              </a>
-            </motion.p>
           </div>
         </div>
-      </motion.div>
+
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-border py-6 md:flex-row">
+          <p className="coord-label text-muted-foreground">© {new Date().getFullYear()} PECVA Topografía</p>
+          <CoordTicker className="hidden lg:flex" />
+          <p className="coord-label text-muted-foreground">
+            Diseño y desarrollo{" "}
+            <a href="https://v1tr0.com/" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">
+              V1TR0
+            </a>
+          </p>
+        </div>
+      </div>
     </footer>
   )
 }

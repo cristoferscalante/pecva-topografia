@@ -2,11 +2,21 @@
 
 import { ReactLenis, type LenisRef } from "lenis/react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
+import { usePathname } from "next/navigation"
 import { gsap, ScrollTrigger } from "@/lib/gsap"
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<LenisRef>(null)
   const [enabled, setEnabled] = useState(false)
+  const pathname = usePathname()
+
+  // Reset to top and re-measure triggers on client-side navigation
+  useEffect(() => {
+    const lenis = lenisRef.current?.lenis
+    if (!window.location.hash) lenis?.scrollTo(0, { immediate: true, force: true })
+    const id = window.setTimeout(() => ScrollTrigger.refresh(), 300)
+    return () => window.clearTimeout(id)
+  }, [pathname])
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
