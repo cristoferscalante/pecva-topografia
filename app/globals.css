@@ -148,13 +148,13 @@
 /* ---------- Cartographic design system ---------- */
 
 /* Fluid display type */
-.text-display {
+.type-display {
   font-size: clamp(2.75rem, 1.6rem + 5.2vw, 6.5rem);
   line-height: 0.95;
   letter-spacing: -0.045em;
   font-weight: 600;
 }
-.text-headline {
+.type-headline {
   font-size: clamp(2rem, 1.3rem + 3vw, 4rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -222,8 +222,8 @@
 /* Split text line masks */
 .split-line {
   overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 
 /* Lenis */
