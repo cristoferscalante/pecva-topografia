@@ -44,7 +44,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Captura precisa de coordenadas, cotas y detalles del terreno para proyectos de ingeniería, arquitectura y urbanismo.",
     overview:
       "Captura técnica integral del relieve y características físicas del terreno empleando estaciones digitales de medición láser y receptores GNSS de alta gama en modo RTK. Realizamos el control horizontal y vertical con amarre a la red del Instituto Geográfico Agustín Codazzi (IGAC) o mediante posicionamiento diferencial relativo, entregando representaciones topográficas fieles del relieve y los detalles del terreno.",
-    image: "/images/services/levantamiento-planimetrico-altimetrico.png",
+    image: "/images/services/levantamiento-planimetrico-altimetrico.webp",
     iconKey: "map",
     color: "primary",
     highlights: ["Control horizontal y vertical", "Modelos de terreno", "Planos base para diseño"],
@@ -98,7 +98,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Soporte técnico para subdivisión, englobe, escrituración y aclaración de áreas prediales con enfoque catastral y jurídico.",
     overview:
       "Soporte técnico y peritaje catastral especializado para la segregación (desenglobe) o unificación (englobe) de predios urbanos y rurales. Generamos planos individuales y globales con concordancia exacta entre las escrituras, las fichas catastrales y la realidad del terreno, asegurando el cumplimiento estricto con los requerimientos de notarías, oficinas de registro e IGAC.",
-    image: "/images/services/desenglobes-y-englobes.png",
+    image: "/images/services/desenglobes-y-englobes.webp",
     iconKey: "fileText",
     color: "secondary",
     highlights: ["Cuadros de áreas y linderos", "Apoyo para escrituración", "Documentación técnica ordenada"],
@@ -152,7 +152,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Base topográfica para urbanizaciones, redes, zonas comunes, vías internas y fases de desarrollo de proyectos habitacionales o comerciales.",
     overview:
       "Planificación y control geométrico continuo en el desarrollo de proyectos urbanísticos, parcelaciones y redes viales urbanas. Aseguramos la implantación exacta de diseños arquitectónicos y de ingeniería en el terreno, controlando excavaciones, nivelación de terrazas, rasantes y la ubicación de infraestructuras comunes de manera ágil y milimétrica.",
-    image: "/images/services/topografia-para-urbanismos.png",
+    image: "/images/services/topografia-para-urbanismos.webp",
     iconKey: "building2",
     color: "accent",
     highlights: ["Levantamiento de detalle urbano", "Apoyo a implantación", "Control para etapas de obra"],
@@ -206,7 +206,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Levantamientos especializados para redes de acueducto, alcantarillado, cajas, pozos y pendientes funcionales del sistema.",
     overview:
       "Levantamiento de alta precisión altimétrica para el diseño geométrico e instalación física de redes de alcantarillado, acueducto y tuberías industriales. Ponemos especial énfasis en la lectura de pendientes gravitacionales y la georreferenciación de pozos de inspección, cajas, cámaras y puntos de acometida, previniendo costosos reprocesos de flujo.",
-    image: "/images/services/topografia-redes-hidrosanitarias.png",
+    image: "/images/services/topografia-redes-hidrosanitarias.webp",
     iconKey: "droplets",
     color: "primary",
     highlights: ["Lectura de pendientes", "Ubicación de estructuras", "Datos listos para diseño de redes"],
@@ -260,7 +260,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Estudios topográficos para trazados, líneas de conducción, plantas, tanques y estructuras de abastecimiento de agua.",
     overview:
       "Estudios topográficos detallados para el trazado de líneas de conducción y aducción, tanques de almacenamiento, desarenadores y plantas de tratamiento. Capturamos perfiles longitudinales y secciones transversales minuciosas a lo largo de corredores de servidumbre para garantizar la viabilidad y precisión de los diseños hidráulicos.",
-    image: "/images/services/topografia-para-acueductos.png",
+    image: "/images/services/topografia-para-acueductos.webp",
     iconKey: "waves",
     color: "secondary",
     highlights: ["Corredores topográficos", "Control para estructuras", "Apoyo al diseño hidráulico"],
@@ -314,7 +314,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Levantamientos, corredores, secciones y apoyo al replanteo de proyectos viales urbanos, rurales e industriales.",
     overview:
       "Servicio integral de topografía vial para el diseño geométrico, replanteo y control de avance de carreteras, vías rurales, patios industriales y accesos. Controlamos de forma rigurosa la geometría vial (alineamientos horizontales, curvas espirales, peraltes, alineamientos verticales, rasantes) y realizamos cubicaciones exactas de movimiento de tierras.",
-    image: "/images/services/topografia-para-vias.png",
+    image: "/images/services/topografia-para-vias.webp",
     iconKey: "route",
     color: "accent",
     highlights: ["Corredores y ejes", "Secciones transversales", "Control para movimiento de tierras"],
@@ -368,7 +368,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Medición de profundidades y configuración del fondo en cuerpos de agua para proyectos hidráulicos, ambientales y portuarios.",
     overview:
       "Estudios morfológicos y medición precisa de profundidades en cuerpos de agua (embalses, represas, lagunas, canales y ríos) mediante tecnología acústica de eco-sonda integrada a receptores GNSS RTK. Permite calcular con exactitud la capacidad de almacenamiento, tasas de sedimentación y configurar curvas de nivel del fondo para dragados e intervenciones ambientales.",
-    image: "/images/services/batimetria.png",
+    image: "/images/services/batimetria.webp",
     iconKey: "anchor",
     color: "primary",
     highlights: ["Perfiles del fondo", "Apoyo a dragado y mantenimiento", "Información para estudios ambientales"],
@@ -422,7 +422,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Materialización y vinculación de puntos de control al sistema de referencia oficial para dar trazabilidad a los proyectos.",
     overview:
       "Materialización, medición y cálculo geodésico de puntos de control de precisión, amarrados oficialmente a la Red Geodésica Nacional activa del Instituto Geográfico Agustín Codazzi (IGAC). Garantiza que toda la información cartográfica y catastral de su proyecto cuente con trazabilidad espacial absoluta y cumpla con las especificaciones técnicas exigidas por entes gubernamentales.",
-    image: "/images/services/georreferenciacion-magna-sirgas.png",
+    image: "/images/services/georreferenciacion-magna-sirgas.webp",
     iconKey: "satellite",
     color: "secondary",
     highlights: ["Puntos de control geodésico", "Compatibilidad con normativa nacional", "Base para todas las demás actividades"],
@@ -476,7 +476,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Levantamientos aéreos con UAV para ortofotos, nubes de puntos y modelos digitales en tiempos competitivos.",
     overview:
       "Captura rápida y masiva de información territorial mediante vuelos aéreos de sensores multiespectrales o RGB instalados en UAV (drones) de última tecnología. Generamos ortomosaicos ortorrectificados de alta resolución (píxel centimétrico) y densas nubes de puntos 3D para modelar extensas áreas de difícil acceso de manera ágil e ingeniería de detalle.",
-    image: "/images/services/fotogrametria-con-drones.png",
+    image: "/images/services/fotogrametria-con-drones.webp",
     iconKey: "plane",
     color: "accent",
     highlights: ["Cobertura amplia en menos tiempo", "Ortomosaicos y modelos 3D", "Apoyo para seguimiento de obra"],
@@ -530,7 +530,7 @@ export const servicesData: ServiceDataEntry[] = [
       "Acompañamiento técnico en campo para constructoras, interventorías y equipos que requieren soporte topográfico confiable.",
     overview:
       "Acompañamiento, soporte e interventoría técnica permanente en campo para la ejecución de proyectos de construcción, excavaciones, obras civiles y viales. Proveemos comisiones topográficas completas (ingeniero topógrafo, cadeneros calificados, equipos de última tecnología y transporte) listas para integrarse al ritmo de trabajo de su obra civil.",
-    image: "/images/services/comisiones-topograficas.png",
+    image: "/images/services/comisiones-topograficas.webp",
     iconKey: "users",
     color: "primary",
     highlights: ["Refuerzo operativo en campo", "Control diario de actividades", "Acompañamiento técnico especializado"],
