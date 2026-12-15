@@ -193,7 +193,7 @@ export function ContactSection() {
             </dl>
 
             <Magnetic className="mt-10 inline-block">
-              <Button asChild size="lg" className="h-14 rounded-full bg-[#25D366] px-8 text-base text-white hover:bg-[#20BD5A]">
+              <Button asChild size="lg" className="h-14 rounded-full bg-[#15803D] px-8 text-base text-white hover:bg-[#166534]">
                 <a href={siteConfig.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                   <MessageCircle className="h-5 w-5" />
                   Escríbanos por WhatsApp

@@ -27,7 +27,7 @@ export function WhatsAppButton() {
             className="absolute bottom-20 right-0 w-72 bg-card rounded-2xl shadow-2xl border border-border overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-[#25D366] p-4 flex items-center gap-3">
+            <div className="bg-[#15803D] p-4 flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
                 <MessageCircle className="w-5 h-5 text-white" />
               </div>
@@ -66,7 +66,7 @@ export function WhatsAppButton() {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="block w-full py-2.5 px-4 bg-[#25D366] text-white text-sm font-medium rounded-lg text-center hover:bg-[#20BD5A] transition-colors"
+                className="block w-full py-2.5 px-4 bg-[#15803D] text-white text-sm font-medium rounded-lg text-center hover:bg-[#166534] transition-colors"
               >
                 Iniciar conversación
               </motion.a>
@@ -113,7 +113,7 @@ export function WhatsAppButton() {
         />
         
         {/* Button */}
-        <div className="relative flex items-center gap-3 px-5 py-3.5 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl transition-shadow">
+        <div className="relative flex items-center gap-3 px-5 py-3.5 rounded-full bg-[#15803D] text-white shadow-lg hover:bg-[#166534] hover:shadow-xl transition-all">
           <motion.div
             animate={isExpanded ? { rotate: 90 } : { rotate: 0 }}
             transition={{ duration: 0.3 }}

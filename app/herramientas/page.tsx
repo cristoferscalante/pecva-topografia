@@ -893,8 +893,8 @@ export default function HerramientasPage() {
                       >
                         {copiedTable ? (
                           <>
-                            <Check className="h-4 w-4 text-emerald-500" />
-                            <span className="text-emerald-500 font-bold">¡Copiado!</span>
+                            <Check className="h-4 w-4 text-secondary" />
+                            <span className="text-secondary font-bold">¡Copiado!</span>
                           </>
                         ) : (
                           <>
@@ -1467,21 +1467,21 @@ export default function HerramientasPage() {
       </section>
 
       {/* Tools CTA Block */}
-      <section className="border-t border-white/10 bg-gradient-to-b from-[#111C28] to-[#0B1520] text-white py-16 relative overflow-hidden mt-16">
+      <section className="section-dark border-t border-border py-16 relative overflow-hidden mt-16">
         <div className="container relative z-10 mx-auto px-4 lg:px-8 text-center max-w-3xl">
-          <h2 className="text-3xl font-bold mb-4">¿Necesita soporte de precisión profesional?</h2>
-          <p className="text-white/70 text-lg mb-8 leading-relaxed">
+          <h2 className="text-3xl font-bold text-foreground mb-4">¿Necesita soporte de precisión profesional?</h2>
+          <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
             Nuestros topógrafos e ingenieros emplean instrumentación de alta tecnología para dar soluciones centimétricas en campo y jurídicas ante notaría e IGAC.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 font-bold">
+            <Button asChild size="lg" className="rounded-full bg-secondary text-secondary-foreground hover:bg-accent font-bold">
               <a href={siteConfig.whatsappHref} target="_blank" rel="noreferrer">
                 Hablar con un Ingeniero
               </a>
             </Button>
             <Link
               href="/#contacto"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-transparent px-6 py-3.5 text-sm font-semibold text-foreground hover:border-secondary hover:text-secondary transition-colors"
             >
               Ir al Formulario
             </Link>

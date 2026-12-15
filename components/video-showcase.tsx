@@ -18,7 +18,7 @@ export function VideoShowcase({
   title = "Tecnología y Precisión en Movimiento",
   subtitle = "Ingeniería en Acción",
   description = "Visualiza el rigor técnico, la tecnología GNSS RTK y el flujo de trabajo en campo de AV Topografía. Llevamos la precisión al siguiente nivel.",
-  thumbnailUrl = "/images/services/fotogrametria-con-drones.png", // High-quality generated background
+  thumbnailUrl = "/images/services/fotogrametria-con-drones.webp", // High-quality generated background
 }: VideoShowcaseProps) {
   const [isOpen, setIsOpen] = useState(false)
 

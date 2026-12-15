@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 blog_dir = Path("content/blog")
@@ -5,7 +6,7 @@ img_dir = Path("public/images/blog")
 
 missing_imgs = []
 future_dates = []
-today_str = "2026-11-01"
+today_str = date.today().isoformat()
 
 posts = list(blog_dir.glob("*.md"))
 for md in posts:
@@ -35,4 +36,4 @@ if future_dates:
         print(f"  Future date: {f[0]} -> {f[1]}")
 
 if not missing_imgs and not future_dates:
-    print("\n[PERFECT] Todos los 173 posts tienen sus imagenes WebP y cumplen la politica de fechas.")
+    print(f"\n[PERFECT] Todos los {len(posts)} posts tienen sus imagenes WebP y cumplen la politica de fechas.")

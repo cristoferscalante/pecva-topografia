@@ -82,32 +82,32 @@ export function ToolBanner() {
 
           {/* The "instrument" */}
           <div className="lg:col-span-6">
-            <div data-instrument className="frame-ticks border border-border bg-card/60 p-6 backdrop-blur-sm">
+            <div data-instrument className="frame-ticks border border-border bg-card/95 p-6 shadow-2xl backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-border pb-4">
                 <div>
-                  <span className="block text-sm font-semibold">Levantamiento Finca Modelo</span>
+                  <span className="block text-sm font-semibold text-foreground">Levantamiento Finca Modelo</span>
                   <span className="coord-label text-muted-foreground">Precisión relativa 1 : 18.500</span>
                 </div>
-                <span className="coord-label rounded-full border border-secondary/40 bg-secondary/15 px-3 py-1 text-secondary">
+                <span className="coord-label rounded-full border border-secondary/50 bg-secondary/15 px-3 py-1 font-semibold text-secondary">
                   Cierra
                 </span>
               </div>
 
-              <div className="relative mt-5 aspect-[5/3] w-full overflow-hidden border border-border bg-black/25">
+              <div className="relative mt-5 aspect-[5/3] w-full overflow-hidden border border-border bg-black/40">
                 <svg className="h-full w-full p-4" viewBox="0 0 200 125">
                   {[40, 80].map((y) => (
-                    <line key={y} x1="0" y1={y} x2="200" y2={y} stroke="rgba(255,255,255,0.08)" strokeDasharray="2 2" />
+                    <line key={y} x1="0" y1={y} x2="200" y2={y} stroke="rgba(255,255,255,0.1)" strokeDasharray="2 2" />
                   ))}
                   {[70, 140].map((x) => (
-                    <line key={x} x1={x} y1="0" x2={x} y2="125" stroke="rgba(255,255,255,0.08)" strokeDasharray="2 2" />
+                    <line key={x} x1={x} y1="0" x2={x} y2="125" stroke="rgba(255,255,255,0.1)" strokeDasharray="2 2" />
                   ))}
-                  <polygon data-poly-fill points="30,80 70,25 150,35 175,90 95,105" fill="rgba(76,166,73,0.16)" />
+                  <polygon data-poly-fill points="30,80 70,25 150,35 175,90 95,105" fill="rgba(94,209,91,0.18)" />
                   <polygon
                     data-poly
                     points="30,80 70,25 150,35 175,90 95,105"
                     fill="none"
-                    stroke="#4CA649"
-                    strokeWidth="1.6"
+                    stroke="#5ED15B"
+                    strokeWidth="1.8"
                     strokeLinejoin="round"
                   />
                   {vertices.map((v) => (
@@ -129,16 +129,16 @@ export function ToolBanner() {
                   { k: "Hectáreas", v: "1,548 ha", accent: true },
                   { k: "Fanegadas", v: "2,419" },
                 ].map((r) => (
-                  <div key={r.k} data-readout className="bg-card p-3">
+                  <div key={r.k} data-readout className="bg-[var(--ink)] p-3.5">
                     <span className="coord-label block text-muted-foreground">{r.k}</span>
-                    <span className={`font-mono text-lg ${r.accent ? "text-secondary" : ""}`}>{r.v}</span>
+                    <span className={`mt-1 block font-mono text-lg font-semibold ${r.accent ? "text-secondary" : "text-foreground"}`}>{r.v}</span>
                   </div>
                 ))}
               </div>
 
               <Link
                 href="/herramientas"
-                className="group mt-5 flex items-center justify-between border border-secondary/30 bg-secondary/10 px-4 py-3 text-sm font-semibold text-secondary transition-colors hover:bg-secondary/20"
+                className="group mt-5 flex items-center justify-between border border-secondary/45 bg-secondary/15 px-4 py-3 text-sm font-semibold text-secondary transition-colors hover:bg-secondary hover:text-secondary-foreground"
               >
                 <span className="flex items-center gap-2">
                   <Download className="h-4 w-4" />

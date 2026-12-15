@@ -108,7 +108,7 @@ export function Footer() {
             <SplitHeading as="p" className="type-display max-w-5xl transition-colors duration-500 group-hover:text-secondary">
               Midamos su terreno.
             </SplitHeading>
-            <span className="mb-3 hidden h-20 w-20 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:rotate-45 group-hover:border-secondary group-hover:bg-secondary md:flex lg:h-28 lg:w-28">
+            <span className="mb-3 hidden h-20 w-20 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-500 group-hover:rotate-45 group-hover:border-secondary group-hover:bg-secondary group-hover:text-secondary-foreground md:flex lg:h-28 lg:w-28">
               <ArrowUpRight className="h-8 w-8" />
             </span>
           </Link>
@@ -131,7 +131,7 @@ export function Footer() {
                   aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border transition-colors hover:border-secondary hover:bg-secondary"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border transition-colors hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
                 >
                   <social.icon className="h-4 w-4" />
                 </a>

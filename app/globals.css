@@ -11,18 +11,18 @@
   --card-foreground: oklch(0.22 0.035 240);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.22 0.035 240);
-  /* Primary - Corporate Blue #4D688C */
-  --primary: oklch(0.50 0.07 250);
-  --primary-foreground: oklch(0.98 0 0);
-  /* Secondary - Vibrant Green #4CA649 */
-  --secondary: oklch(0.60 0.17 140);
-  --secondary-foreground: oklch(0.98 0 0);
+  /* Primary - Corporate Blue #3E597C (WCAG AA on light & with white text) */
+  --primary: oklch(0.48 0.075 250);
+  --primary-foreground: oklch(0.985 0 0);
+  /* Secondary - Accessible Topographic Green (WCAG AA >= 5.1:1 on light & white text) */
+  --secondary: oklch(0.50 0.155 144);
+  --secondary-foreground: oklch(0.985 0 0);
   /* Muted - Light Gray #F2F2F2 */
   --muted: oklch(0.95 0.003 240);
   --muted-foreground: oklch(0.45 0.03 240);
-  /* Accent - Light Green #5ABF56 */
-  --accent: oklch(0.68 0.18 140);
-  --accent-foreground: oklch(0.98 0 0);
+  /* Accent - Deep Forest Green (WCAG AA >= 6.9:1 on card & with white text) */
+  --accent: oklch(0.44 0.145 144);
+  --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.88 0.01 240);
@@ -183,12 +183,18 @@
 /* Dark ink sections (used in both themes) */
 .section-dark {
   --grid-line: oklch(0.95 0.003 240 / 0.05);
-  --border: oklch(0.32 0.03 245);
-  --muted-foreground: oklch(0.72 0.02 240);
+  --border: oklch(0.34 0.03 245);
+  --muted-foreground: oklch(0.78 0.02 240);
   --foreground: var(--ink-foreground);
   --card: oklch(0.23 0.035 245);
   --card-foreground: var(--ink-foreground);
   --muted: oklch(0.26 0.03 245);
+  --primary: oklch(0.74 0.09 245);
+  --primary-foreground: oklch(0.14 0.03 245);
+  --secondary: oklch(0.74 0.165 144);
+  --secondary-foreground: oklch(0.14 0.03 245);
+  --accent: oklch(0.80 0.165 144);
+  --accent-foreground: oklch(0.14 0.03 245);
   background-color: var(--ink);
   color: var(--ink-foreground);
 }

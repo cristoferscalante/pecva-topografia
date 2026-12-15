@@ -186,7 +186,7 @@ export default function NosotrosPage() {
                 Contactar por WhatsApp
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="h-14 rounded-full border-border bg-transparent px-8 hover:border-secondary hover:bg-transparent hover:text-secondary">
+            <Button asChild variant="outline" size="lg" className="h-14 rounded-full border-border bg-transparent px-8 text-foreground hover:border-secondary hover:bg-secondary/10 hover:text-secondary">
               <Link href="/#contacto">Ir al formulario</Link>
             </Button>
           </div>
