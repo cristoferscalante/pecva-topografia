@@ -56,6 +56,10 @@ export function Navbar() {
       lenis?.start()
       document.documentElement.style.overflow = ""
     }
+    return () => {
+      lenis?.start()
+      document.documentElement.style.overflow = ""
+    }
   }, [isMobileMenuOpen, lenis])
 
   useEffect(() => setIsMobileMenuOpen(false), [pathname])

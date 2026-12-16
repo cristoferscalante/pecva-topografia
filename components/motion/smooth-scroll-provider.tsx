@@ -1,38 +1,22 @@
 "use client"
 
-import { ReactLenis, type LenisRef } from "lenis/react"
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { ReactLenis, useLenis } from "lenis/react"
+import { useEffect, useState, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
 import { gsap, ScrollTrigger } from "@/lib/gsap"
 
-export function SmoothScrollProvider({ children }: { children: ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null)
-  const [enabled, setEnabled] = useState(false)
+function LenisGsapBridge() {
+  const lenis = useLenis()
   const pathname = usePathname()
 
-  // Reset to top and re-measure triggers on client-side navigation
+  // Sync Lenis animation frame with GSAP ticker + ScrollTrigger once instance is ready
   useEffect(() => {
-    const lenis = lenisRef.current?.lenis
-    if (!window.location.hash) lenis?.scrollTo(0, { immediate: true, force: true })
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 300)
-    return () => window.clearTimeout(id)
-  }, [pathname])
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const update = () => setEnabled(!mq.matches)
-    update()
-    mq.addEventListener("change", update)
-    return () => mq.removeEventListener("change", update)
-  }, [])
-
-  useEffect(() => {
-    if (!enabled) return
-    const lenis = lenisRef.current?.lenis
     if (!lenis) return
 
     lenis.on("scroll", ScrollTrigger.update)
-    const tick = (time: number) => lenis.raf(time * 1000)
+    const tick = (time: number) => {
+      lenis.raf(time * 1000)
+    }
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
 
@@ -40,12 +24,47 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       lenis.off("scroll", ScrollTrigger.update)
       gsap.ticker.remove(tick)
     }
-  }, [enabled])
+  }, [lenis])
 
-  if (!enabled) return <>{children}</>
+  // Reset to top and re-measure ScrollTriggers on client-side navigation
+  useEffect(() => {
+    if (!window.location.hash) {
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: true, force: true })
+      } else {
+        window.scrollTo(0, 0)
+      }
+    }
+    const id = window.setTimeout(() => ScrollTrigger.refresh(), 250)
+    return () => window.clearTimeout(id)
+  }, [pathname, lenis])
+
+  return null
+}
+
+export function SmoothScrollProvider({ children }: { children: ReactNode }) {
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const update = () => setReducedMotion(mq.matches)
+    update()
+    mq.addEventListener("change", update)
+    return () => mq.removeEventListener("change", update)
+  }, [])
 
   return (
-    <ReactLenis root ref={lenisRef} options={{ autoRaf: false, lerp: 0.1, anchors: { offset: -80 } }}>
+    <ReactLenis
+      root
+      autoRaf={false}
+      options={{
+        autoRaf: false,
+        lerp: reducedMotion ? 1 : 0.1,
+        smoothWheel: !reducedMotion,
+        anchors: { offset: -80 },
+      }}
+    >
+      <LenisGsapBridge />
       {children}
     </ReactLenis>
   )

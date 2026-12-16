@@ -331,7 +331,7 @@ export default function HerramientasPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background">
+    <main className="min-h-screen overflow-x-clip bg-background">
       <PageHero
         size="md"
         eyebrow="Suite de ingeniería topográfica PECVA"

@@ -52,7 +52,7 @@ const valueCards = [
 
 export default function NosotrosPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-background">
+    <main className="min-h-screen overflow-x-clip bg-background">
       <StructuredData
         data={{
           "@context": "https://schema.org",

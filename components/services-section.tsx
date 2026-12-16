@@ -24,7 +24,8 @@ export function ServicesSection() {
       const mm = gsap.matchMedia()
       mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
         const el = track.current!
-        const distance = () => el.scrollWidth - el.clientWidth
+        const distance = () => Math.max(0, el.scrollWidth - el.clientWidth)
+        if (distance() <= 0) return
         gsap.to(el, {
           x: () => -distance(),
           ease: "none",
