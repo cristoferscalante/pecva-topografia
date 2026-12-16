@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Compass, Shield, Zap, Target } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Camera, Compass, FolderKanban, MapPin, Shield, Zap, Target } from "lucide-react"
 import { StructuredData } from "@/components/structured-data"
 import { ContourBackground } from "@/components/contour-background"
 import { PageHero } from "@/components/page-hero"
@@ -8,20 +9,21 @@ import { SplitHeading } from "@/components/motion/split-heading"
 import { SectionLabel } from "@/components/motion/section-label"
 import { NosotrosGallery } from "@/components/nosotros-gallery"
 import { VideoShowcase } from "@/components/video-showcase"
+import { PORTFOLIO_COMPANY, TOTAL_REAL_FIELD_PHOTOS, portfolioProjects } from "@/lib/portfolio-data"
 import { absoluteUrl, siteConfig } from "@/lib/site-config"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
-  title: "Nosotros | AV Topografía",
+  title: "Nosotros | PECVA Topografía",
   description:
-    "Conoce a AV Topografía: trayectoria, valores corporativos y equipo de ingeniería de precisión para levantamientos, drones y batimetría en Colombia.",
+    "Conoce a Estudios Topográficos PECVA S.A.S. (NIT 901.867.101-5): trayectoria, portafolio virtual de 25 proyectos, valores corporativos y equipo de ingeniería en Colombia.",
   alternates: {
     canonical: "/nosotros",
   },
   openGraph: {
-    title: "Nosotros | AV Topografía",
+    title: "Nosotros | Estudios Topográficos PECVA S.A.S.",
     description:
-      "Trayectoria, profesionalismo y precisión milimétrica en levantamientos topográficos y catastrales en todo el territorio colombiano.",
+      "Trayectoria, profesionalismo y precisión milimétrica en levantamientos topográficos, drones, vías y catastro en todo el territorio colombiano.",
     url: absoluteUrl("/nosotros"),
     images: [absoluteUrl(siteConfig.ogImage)],
   },
@@ -89,20 +91,21 @@ export default function NosotrosPage() {
             <SectionLabel index="01">Quiénes somos</SectionLabel>
             <SplitHeading className="type-headline text-foreground">+15 años liderando la topografía en Colombia</SplitHeading>
             <p className="text-muted-foreground leading-relaxed">
-              En <strong>AV Topografía</strong> entendemos que cada plano topográfico es la cimentación de una inversión importante. Ya sea para el trazado de un acueducto, la segregación de un predio o el control volumétrico de una cantera, tratamos cada punto capturado con el máximo rigor técnico.
+              En <strong>{PORTFOLIO_COMPANY.legalName}</strong> (NIT {PORTFOLIO_COMPANY.nit}) entendemos que cada plano topográfico es la cimentación de una inversión importante. Ya sea para el trazado de un acueducto, la segregación de un predio o el control volumétrico de una obra vial, tratamos cada punto capturado con el máximo rigor técnico.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Equipados con tecnología satelital GNSS RTK de alta gama, estaciones totales láser y drones de fotogrametría aérea, cubrimos la geografía colombiana llevando soluciones confiables a constructoras, consorcios viales, entidades del sector público y propietarios privados.
+              Equipados con tecnología satelital GNSS RTK de alta gama, estaciones totales láser y drones de fotogrametría aérea, operamos desde {PORTFOLIO_COMPANY.headquarters} cubriendo la geografía colombiana para constructoras, consorcios viales, entidades públicas y propietarios privados.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
               <Button asChild size="lg" className="h-14 rounded-full bg-foreground px-8 text-background hover:bg-secondary">
-                <Link href="/#contacto" className="flex items-center gap-2">
-                  <span>Solicitar una Cotización</span>
+                <Link href="/portafolio" className="flex items-center gap-2">
+                  <FolderKanban className="h-4 w-4" />
+                  <span>Ver Portafolio Virtual ({portfolioProjects.length} Obras)</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="h-14 rounded-full px-8">
-                <Link href="/servicios">Ver Servicios Especializados</Link>
+                <Link href="/#contacto">Solicitar una Cotización</Link>
               </Button>
             </div>
           </div>
@@ -158,6 +161,91 @@ export default function NosotrosPage() {
                 <p className="text-sm leading-relaxed text-muted-foreground">{card.description}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Virtual Portfolio Preview — United with Nosotros */}
+      <section className="border-b border-border bg-muted/35 py-24 lg:py-28">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <SectionLabel index="03">Portafolio virtual de obras</SectionLabel>
+              <SplitHeading className="type-headline mt-5 text-foreground">
+                {portfolioProjects.length} proyectos documentados con{" "}
+                <span className="text-secondary">evidencia real de campo</span>
+              </SplitHeading>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                Explore nuestro portafolio empresarial oficial ({PORTFOLIO_COMPANY.legalName} · NIT{" "}
+                {PORTFOLIO_COMPANY.nit}) con más de {TOTAL_REAL_FIELD_PHOTOS} fotografías reales, fichas técnicas y
+                actividades ejecutadas en Pitalito, San Agustín, Garzón, Campoalegre, Tarqui, Iquira e Ibagué.
+              </p>
+            </div>
+            <Button
+              asChild
+              size="lg"
+              className="h-14 shrink-0 rounded-full bg-foreground px-8 text-background hover:bg-secondary"
+            >
+              <Link href="/portafolio" className="inline-flex items-center gap-2">
+                Abrir Portafolio Virtual completo
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {portfolioProjects
+              .filter((p) => p.featured)
+              .slice(0, 6)
+              .map((project) => {
+                const realPhotos = project.photos.filter((p) => !p.isIllustrative).length
+                return (
+                  <Link
+                    key={project.slug}
+                    href="/portafolio#proyectos"
+                    className="group frame-ticks flex flex-col overflow-hidden border border-border bg-card transition-colors duration-500 hover:border-secondary/60"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-[var(--ink)]">
+                      <Image
+                        src={project.coverImage}
+                        alt={project.title}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                      <div className="absolute left-3 right-3 top-3 flex items-center justify-between">
+                        <span className="coord-label border border-white/20 bg-black/70 px-2.5 py-1 text-white backdrop-blur-md">
+                          {project.id} / 25
+                        </span>
+                        <span className="inline-flex items-center gap-1 border border-white/20 bg-black/70 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur-md">
+                          <Camera className="h-3 w-3 text-[#5ED15B]" /> {realPhotos} fotos
+                        </span>
+                      </div>
+                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 text-xs font-medium text-white">
+                        <MapPin className="h-3.5 w-3.5 text-[#5ED15B]" />
+                        {project.municipality}, {project.department}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <span className="coord-label text-secondary">{project.period}</span>
+                      <h3 className="mt-2 text-lg font-semibold leading-snug text-foreground transition-colors group-hover:text-secondary">
+                        {project.title}
+                      </h3>
+                      {project.client ? (
+                        <p className="mt-1 text-xs font-medium text-primary">{project.client}</p>
+                      ) : null}
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                        {project.summary}
+                      </p>
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold uppercase tracking-wider text-foreground group-hover:text-secondary">
+                        Ver en portafolio
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                )
+              })}
           </div>
         </div>
       </section>

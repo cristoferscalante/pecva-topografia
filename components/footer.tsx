@@ -19,6 +19,7 @@ const footerLinks = {
   ],
   empresa: [
     { label: "Nosotros", href: "/nosotros" },
+    { label: "Portafolio", href: "/portafolio" },
     { label: "Servicios", href: "/servicios" },
     { label: "Blog", href: "/blog" },
     { label: "Herramientas", href: "/herramientas" },

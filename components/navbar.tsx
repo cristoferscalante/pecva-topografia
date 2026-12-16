@@ -13,6 +13,7 @@ import { siteConfig } from "@/lib/site-config"
 const navLinks = [
   { section: "inicio", label: "Inicio", isPage: false },
   { section: "nosotros", label: "Nosotros", isPage: true },
+  { section: "portafolio", label: "Portafolio", isPage: true },
   { section: "servicios", label: "Servicios", isPage: true },
   { section: "blog", label: "Blog", isPage: true },
   { section: "herramientas", label: "Herramientas", isPage: true },
@@ -68,6 +69,7 @@ export function Navbar() {
     if (!isHome) {
       if (pathname.startsWith("/servicios")) setActiveSection("servicios")
       else if (pathname.startsWith("/blog")) setActiveSection("blog")
+      else if (pathname.startsWith("/portafolio")) setActiveSection("portafolio")
       else if (pathname.startsWith("/nosotros")) setActiveSection("nosotros")
       else if (pathname.startsWith("/herramientas")) setActiveSection("herramientas")
       else if (pathname.includes("politica") || pathname.includes("terminos")) setActiveSection("")
